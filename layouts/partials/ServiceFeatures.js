@@ -4,11 +4,13 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import SectionHeader from "@layouts/components/SectionHeader";
 import { Swiper, SwiperSlide } from "swiper/react";
+import useMounted from "@lib/hooks/useMounted";
 import { Pagination, Autoplay } from "swiper";
 import "swiper/css";
 import "swiper/css/pagination";
 
 const ServiceFeatures = ({ services }) => {
+  const mounted = useMounted();
   const containerVariants = {
     hidden: { opacity: 0 },
     visible: {
@@ -50,12 +52,13 @@ const ServiceFeatures = ({ services }) => {
           viewport={{ once: true, margin: "0px" }}
         >
           <Swiper
+            key={mounted ? "loop" : "static"}
             modules={[Pagination, Autoplay]}
             spaceBetween={24}
             pagination={{ clickable: true }}
             autoplay={{ delay: 3000, disableOnInteraction: false }}
             speed={800}
-            loop={true}
+            loop={mounted}
             grabCursor={true}
             breakpoints={{
               320: { slidesPerView: 1 },

@@ -2,7 +2,7 @@
 title: Perth’s Trusted Web Development Agency
 layout: service
 seo_title: Perth’s Trusted Web Development Agency
-description: High-performance custom web development for Perth businesses.
+description: Perth web development agency building fast, secure, SEO-ready websites, eCommerce stores and web applications for businesses across Western Australia.
 
 banner:
   title: "Website Design and </br> Development in Perth"

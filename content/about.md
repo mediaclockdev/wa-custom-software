@@ -2,7 +2,7 @@
 title: About WA Software Development Company
 layout: about
 seo_title: About WA Software Development Company | Perth IT Experts
-description: Learn more about WA Software Development Company, a trusted Perth-based IT and software development provider offering web development, mobile apps, automation and digital solutions across WA.
+description: WA Software is a Perth-based software development company offering web development, mobile apps, automation and IT solutions across Western Australia.
 
 banner:
   title: "About <br /> Us"

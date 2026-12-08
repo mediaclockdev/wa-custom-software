@@ -3,30 +3,70 @@ import About from "@layouts/About";
 import GSAPWrapper from "@layouts/components/GSAPWrapper";
 import Contact from "@layouts/Contact";
 import Default from "@layouts/Default";
-import SeoMeta from "@layouts/partials/SeoMeta";
 import Service from "@layouts/Service";
 
 import { getRegularPage, getSinglePage } from "@lib/contentParser";
+import JsonLd from "@layouts/components/JsonLd";
+import {
+  breadcrumbSchema,
+  faqSchema,
+  graph,
+  serviceSchema,
+  webPageSchema,
+} from "@lib/utils/schema";
+import { buildMetadata, excerpt } from "@lib/utils/seo";
+import { notFound } from "next/navigation";
+
+// Only the pages in /content exist; anything else is a real 404 (not a soft 404).
+export const dynamicParams = false;
+
+// SEO fields shared by the <head> metadata and the JSON-LD schema.
+const seoFields = (slug, { frontmatter, content }) => ({
+  title: frontmatter.title,
+  meta_title: frontmatter.meta_title || frontmatter.seo_title,
+  description: frontmatter.description || excerpt(content),
+  image: frontmatter.image || frontmatter.banner?.image,
+  canonical: frontmatter.canonical,
+  noindex: frontmatter.noindex,
+  path: `/${slug}`,
+});
+
+const pageType = { about: "AboutPage", contact: "ContactPage" };
+
+export async function generateMetadata({ params }) {
+  const { regular } = params;
+  return buildMetadata(seoFields(regular, await getRegularPage(regular)));
+}
 
 // for all regular pages
 const RegularPages = async ({ params }) => {
   const { regular } = params;
+  if (!getSinglePage("content").some((page) => page.slug === regular)) {
+    notFound();
+  }
   const pageData = await getRegularPage(regular);
-  const { title, meta_title, description, image, noindex, canonical, layout } =
-    pageData.frontmatter;
-  const { content } = pageData;
+  const { layout, faq } = pageData.frontmatter;
+  const seo = seoFields(regular, pageData);
+  const name = seo.meta_title || seo.title;
+  const crumbs = [{ name: seo.title, path: seo.path }];
 
   return (
-      <GSAPWrapper>
-      <SeoMeta
-        title={title}
-        description={description ? description : content.slice(0, 120)}
-        meta_title={meta_title}
-        image={image}
-        noindex={noindex}
-        canonical={canonical}
-      />
-
+    <GSAPWrapper>
+      {!seo.noindex && (
+        <JsonLd
+          data={graph(
+            webPageSchema({
+              ...seo,
+              title: name,
+              type: pageType[layout] || "WebPage",
+              crumbs,
+            }),
+            breadcrumbSchema(seo.path, crumbs),
+            layout === "service" && serviceSchema({ ...seo, name: seo.title }),
+            faqSchema(seo.path, faq),
+          )}
+        />
+      )}
       {layout === "404" ? (
         <NotFound data={pageData} />
       ) : layout === "about" ? (
@@ -38,7 +78,7 @@ const RegularPages = async ({ params }) => {
       ) : (
         <Default data={pageData} />
       )}
-      </GSAPWrapper>
+    </GSAPWrapper>
   );
 };
 export default RegularPages;

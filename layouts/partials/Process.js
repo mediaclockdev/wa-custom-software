@@ -3,6 +3,7 @@
 import SectionHeader from "@layouts/components/SectionHeader";
 import { FaSearch, FaDraftingCompass, FaCode, FaRocket } from "react-icons/fa";
 import { Swiper, SwiperSlide } from "swiper/react";
+import useMounted from "@lib/hooks/useMounted";
 import { Autoplay, Pagination } from "swiper";
 import "swiper/css";
 import "swiper/css/pagination";
@@ -10,6 +11,7 @@ import "swiper/css/pagination";
 const icons = [FaSearch, FaDraftingCompass, FaCode, FaRocket, FaDraftingCompass];
 
 const Process = ({ process }) => {
+  const mounted = useMounted();
   if (!process) return null;
 
   return (
@@ -24,10 +26,11 @@ const Process = ({ process }) => {
           {/* Mobile/Tablet Slider (hidden on lg and up) */}
           <div className="block lg:hidden">
             <Swiper
+              key={mounted ? "loop" : "static"}
               modules={[Pagination, Autoplay]}
               autoplay={{ delay: 3000, disableOnInteraction: false }}
               speed={800}
-              loop={true}
+              loop={mounted}
               spaceBetween={24}
               pagination={{ clickable: true }}
               grabCursor={true}

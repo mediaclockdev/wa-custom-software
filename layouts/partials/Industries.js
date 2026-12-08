@@ -13,6 +13,7 @@ import {
   FaRocket,
 } from "react-icons/fa";
 import { Swiper, SwiperSlide } from "swiper/react";
+import useMounted from "@lib/hooks/useMounted";
 import { Autoplay, Pagination } from "swiper";
 import "swiper/css";
 import "swiper/css/pagination";
@@ -38,6 +39,7 @@ const containerVariants = {
 };
 
 const Industries = ({ industries }) => {
+  const mounted = useMounted();
   if (!industries) return null;
 
   return (
@@ -56,6 +58,7 @@ const Industries = ({ industries }) => {
           className="w-full"
         >
           <Swiper
+            key={mounted ? "loop" : "static"}
             className="!px-1 pb-12 lg:!px-4 lg:-mx-4"
             modules={[Pagination, Autoplay]}
             spaceBetween={24}
@@ -65,7 +68,7 @@ const Industries = ({ industries }) => {
               disableOnInteraction: false,
             }}
             speed={800}
-            loop={true}
+            loop={mounted}
             grabCursor={true}
             breakpoints={{
               320: { slidesPerView: 1 },

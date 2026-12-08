@@ -1,12 +1,12 @@
 {
   "site": {
-    "title": "Andromeda Light Nextjs",
-    "base_url": "/",
+    "title": "WA Software",
+    "base_url": "https://wasoftwaredevelopment.com.au",
     "favicon": "/images/favicon.ico",
     "logo": "/images/logo.png",
     "logo_width": "170",
     "logo_height": "75",
-    "logo_text": "Andromeda"
+    "logo_text": "WA Software"
   },
 
   "settings": {
@@ -16,7 +16,8 @@
   },
 
   "params": {
-    "tag_manager_id": "",
+    "tag_manager_id": "GTM-WNV8FQMP",
+    "ga_measurement_id": "G-41GB9NCN85",
     "contact_form_action": "#",
     "footer_content": "WA is a software development company specializing in high-performance, custom software solutions for Perth businesses.",
     "copyright": "All rights reserved by WA Software"
@@ -25,7 +26,13 @@
   "contact_info": {
     "phone": "0480 080 232",
     "email": "info@wasoftware.com.au",
-    "location": "41, Clearview Avenue, Yokine, WA"
+    "location": "41, Clearview Avenue, Yokine, WA",
+    "postal_address": {
+      "streetAddress": "41 Clearview Avenue",
+      "addressLocality": "Yokine",
+      "addressRegion": "WA",
+      "postalCode": "6060"
+    }
   },
 
   "nav_button": {
@@ -35,9 +42,9 @@
   },
 
   "metadata": {
-    "meta_author": "Themefisher",
-    "meta_image": "/images/og-image.png",
-    "meta_description": "Andromeda-light Nextjs Blog Template"
+    "meta_author": "WA Software",
+    "meta_image": "/images/hero/hero.jpeg",
+    "meta_description": "Perth-based software company building custom software, web development, mobile apps and digital marketing solutions for businesses across Western Australia."
   },
 
   "call_to_action": {

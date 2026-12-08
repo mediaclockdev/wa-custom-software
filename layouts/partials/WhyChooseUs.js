@@ -3,6 +3,7 @@
 import { FaMapMarkerAlt, FaCogs, FaBolt, FaHandsHelping } from "react-icons/fa";
 import { FaUsers, FaClock } from "react-icons/fa";
 import { Swiper, SwiperSlide } from "swiper/react";
+import useMounted from "@lib/hooks/useMounted";
 import { motion } from "framer-motion";
 import { Autoplay, Pagination } from "swiper";
 import "swiper/css";
@@ -19,6 +20,7 @@ const icons = [
 ];
 
 const WhyChooseUs = ({ why }) => {
+  const mounted = useMounted();
   const safeWhy = why ?? {
     title: "",
     list: [],
@@ -48,11 +50,12 @@ const WhyChooseUs = ({ why }) => {
             transition={{ duration: 0.5, delay: 0.2 }}
           >
             <Swiper
+              key={mounted ? "loop" : "static"}
               className="!px-1 lg:!px-4 lg:-mx-4"
               modules={[Pagination, Autoplay]}
               autoplay={{ delay: 3000, disableOnInteraction: false }}
               speed={800}
-              loop={true}
+              loop={mounted}
               spaceBetween={24}
               pagination={{ clickable: true }}
               grabCursor={true}

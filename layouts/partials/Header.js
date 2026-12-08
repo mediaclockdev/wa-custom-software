@@ -13,7 +13,6 @@ import { IoIosCall } from "react-icons/io";
 import { RxHamburgerMenu } from "react-icons/rx";
 
 const Header = () => {
-  const [mounted, setMounted] = useState(false);
   const [showMenu, setShowMenu] = useState(false);
   const [direction, setDirection] = useState(null);
   const headerRef = useRef(null);
@@ -24,12 +23,6 @@ const Header = () => {
   const asPath = pathname;
 
   useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  useEffect(() => {
-    if (!mounted) return;
-
     const header = headerRef.current;
     if (!header) return;
 
@@ -49,7 +42,7 @@ const Header = () => {
 
     window.addEventListener("scroll", onScroll);
     return () => window.removeEventListener("scroll", onScroll);
-  }, [mounted]);
+  }, []);
 
   useEffect(() => {
     document.body.style.overflow = showMenu ? "hidden" : "auto";
@@ -63,8 +56,6 @@ const Header = () => {
 
     return () => clearInterval(interval);
   }, []);
-
-  if (!mounted) return null;
 
   const { main } = menu;
   const { logo } = config.site;

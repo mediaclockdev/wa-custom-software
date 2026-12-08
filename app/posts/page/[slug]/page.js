@@ -2,11 +2,28 @@ import Pagination from "@components/Pagination";
 import config from "@config/config.json";
 import Cta from "@layouts/components/Cta";
 import GSAPWrapper from "@layouts/components/GSAPWrapper";
-import SeoMeta from "@layouts/partials/SeoMeta";
 import { getListPage, getSinglePage } from "@lib/contentParser";
 import Post from "@partials/Post";
 import Breadcrumbs from "@layouts/components/Breadcrumbs";
+import JsonLd from "@layouts/components/JsonLd";
+import { breadcrumbSchema, graph, webPageSchema } from "@lib/utils/schema";
+import { buildMetadata, excerpt } from "@lib/utils/seo";
 const { blog_folder } = config.settings;
+
+export async function generateMetadata({ params }) {
+  const currentPage = parseInt((params && params.slug) || 1);
+  const { frontmatter } = await getListPage(`content/${blog_folder}/_index.md`);
+  const title = currentPage > 1 ? `${frontmatter.title} - Page ${currentPage}` : frontmatter.title;
+  return buildMetadata({
+    title,
+    meta_title: currentPage > 1 ? undefined : frontmatter.meta_title,
+    description:
+      currentPage > 1 && frontmatter.description
+        ? excerpt(`Page ${currentPage}: ${frontmatter.description}`)
+        : frontmatter.description,
+    path: currentPage > 1 ? `/${blog_folder}/page/${currentPage}` : `/${blog_folder}`,
+  });
+}
 
 // blog pagination
 const BlogPagination = async ({ params }) => {
@@ -22,10 +39,26 @@ const BlogPagination = async ({ params }) => {
   const currentPosts = posts.slice(indexOfFirstPost, indexOfLastPost);
   const { frontmatter } = postIndex;
   const { title } = frontmatter;
+  const path = currentPage > 1 ? `/${blog_folder}/page/${currentPage}` : `/${blog_folder}`;
+  const crumbs = [
+    { name: title, path: `/${blog_folder}` },
+    ...(currentPage > 1 ? [{ name: `Page ${currentPage}`, path }] : []),
+  ];
 
   return (
     <GSAPWrapper>
-      <SeoMeta title={title} />
+      <JsonLd
+        data={graph(
+          webPageSchema({
+            path,
+            title: frontmatter.meta_title || title,
+            description: frontmatter.description,
+            type: "CollectionPage",
+            crumbs,
+          }),
+          breadcrumbSchema(path, crumbs),
+        )}
+      />
       <section className="section pt-4">
         <div className="container">
           <h1 className="text-4xl md:text-5xl font-bold text-center mb-4 text-gray-900 tracking-tight">

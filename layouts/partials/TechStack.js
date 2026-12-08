@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { IconMap } from "@lib/service/IconMap";
 import SectionHeader from "@layouts/components/SectionHeader";
 import { Swiper, SwiperSlide } from "swiper/react";
+import useMounted from "@lib/hooks/useMounted";
 import { Autoplay, Pagination } from "swiper";
 import "swiper/css";
 import "swiper/css/pagination";
@@ -18,6 +19,7 @@ const containerVariants = {
 };
 
 const TechStack = ({ technologies }) => {
+  const mounted = useMounted();
   if (!technologies || !technologies.groups) return null;
 
   return (
@@ -43,13 +45,14 @@ const TechStack = ({ technologies }) => {
           className="w-full"
         >
           <Swiper
+            key={mounted ? "loop" : "static"}
             className="!px-1 pb-12 lg:!px-4 lg:-mx-4"
             modules={[Pagination, Autoplay]}
             spaceBetween={24}
             pagination={{ clickable: true }}
             autoplay={{ delay: 3000, disableOnInteraction: false }}
             speed={800}
-            loop={true}
+            loop={mounted}
             grabCursor={true}
             breakpoints={{
               320: { slidesPerView: 1 },

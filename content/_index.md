@@ -1,4 +1,6 @@
 ---
+meta_title: "Web, App & Custom Software Development Perth | WA Software"
+meta_description: "WA Software builds secure, scalable websites, mobile apps and custom software for Perth businesses. 10+ years of experience. Call 0480 080 232."
 banner:
   title: "WA Development </br> in Perth"
   description: We provide web, mobile app and IT services in Perth. With 10+ years of experience, we build secure, scalable and high-performing digital solutions for long-term business growth.
