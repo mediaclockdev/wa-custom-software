@@ -26,7 +26,7 @@ const TechStack = ({ technologies }) => {
     <section className="relative overflow-hidden section border-y border-border/50">
       <div className="container">
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
@@ -64,7 +64,7 @@ const TechStack = ({ technologies }) => {
               <SwiperSlide key={i} className="!h-auto">
                 <motion.div
                   variants={{
-                    hidden: { opacity: 0, y: 15 },
+                    hidden: { y: 15 },
                     show: {
                       opacity: 1,
                       y: 0,

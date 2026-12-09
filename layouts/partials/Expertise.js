@@ -15,7 +15,7 @@ const Expertise = ({ expertise }) => {
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20, scale: 0.95 },
+    hidden: { y: 20, scale: 0.95 },
     show: {
       opacity: 1,
       scale: 1,

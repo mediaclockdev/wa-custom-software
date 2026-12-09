@@ -50,7 +50,7 @@ const contactSchema = yup.object().shape({
 });
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { y: 40 },
   show: { opacity: 1, y: 0 },
 };
 
@@ -165,7 +165,7 @@ const Contact = ({ data }) => {
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 20, scale: 0.95 },
+    hidden: { y: 20, scale: 0.95 },
     show: {
       opacity: 1,
       scale: 1,

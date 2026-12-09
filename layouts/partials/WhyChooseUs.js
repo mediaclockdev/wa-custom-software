@@ -30,7 +30,7 @@ const WhyChooseUs = ({ why }) => {
     <section className="section bg-gradient-to-b from-theme-light/80 via-white to-theme-light/40 overflow-hidden">
       <div className="container">
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
@@ -44,7 +44,7 @@ const WhyChooseUs = ({ why }) => {
         {Array.isArray(safeWhy.list) && safeWhy.list.length > 0 && (
           <motion.div
             className="mt-8 lg:mt-12"
-            initial={{ opacity: 0 }}
+            initial={false}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5, delay: 0.2 }}

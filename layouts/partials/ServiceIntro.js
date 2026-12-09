@@ -8,7 +8,7 @@ const ServiceIntro = ({ intro }) => {
   if (!intro) return null;
 
   const containerVariants = {
-    hidden: { opacity: 0 },
+    hidden: {},
     visible: {
       opacity: 1,
       transition: { staggerChildren: 0.15, delayChildren: 0.1 },
@@ -16,7 +16,7 @@ const ServiceIntro = ({ intro }) => {
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 40 },
+    hidden: { y: 40 },
     visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } },
   };
 

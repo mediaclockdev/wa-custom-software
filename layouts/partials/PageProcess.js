@@ -25,7 +25,7 @@ const containerVariants = {
 };
 
 const cardVariants = {
-  hidden: { opacity: 0, y: 40 },
+  hidden: { y: 40 },
   visible: {
     opacity: 1,
     y: 0,
@@ -46,7 +46,7 @@ const PageProcess = ({ process }) => {
 
       <div className="container relative z-10">
         <motion.div
-          initial={{ opacity: 0, y: -20 }}
+          initial={{ y: -20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
@@ -131,7 +131,7 @@ const PageProcess = ({ process }) => {
         {/* ── Bottom connecting decoration ── */}
         <motion.div
           className="mx-auto flex items-center justify-center gap-2 mt-5"
-          initial={{ opacity: 0, scaleX: 0 }}
+          initial={{ scaleX: 0 }}
           whileInView={{ opacity: 1, scaleX: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.3, delay: 0.3 }}

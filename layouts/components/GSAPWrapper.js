@@ -33,17 +33,14 @@ const GSAPWrapper = ({ children }) => {
 
         if (el.classList.contains("from-left")) {
           tl.from(el, {
-            opacity: 0,
             x: -100,
           });
         } else if (el.classList.contains("from-right")) {
           tl.from(el, {
-            opacity: 0,
             x: 100,
           });
         } else {
           tl.from(el, {
-            opacity: 0,
             y: 100,
           });
         }

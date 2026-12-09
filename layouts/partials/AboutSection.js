@@ -111,7 +111,7 @@ function Stat({ number, label }) {
   return (
     <div
       ref={ref}
-      className={`transition-all duration-1000 ${inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6"
+      className={`transition-all duration-1000 ${inView ? "opacity-100 translate-y-0" : "opacity-100 translate-y-6"
         }`}
     >
       <h3 className="text-4xl font-bold text-primary">

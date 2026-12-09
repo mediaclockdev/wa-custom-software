@@ -21,7 +21,7 @@ export default function ClientsSection({ clients }) {
   };
 
   const card = {
-    hidden: { opacity: 0, y: 40 },
+    hidden: { y: 40 },
     visible: {
       opacity: 1,
       y: 0,

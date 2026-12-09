@@ -13,7 +13,7 @@ import social from "@config/social.json";
 import { FaMapMarkerAlt, FaEnvelope, FaPhoneAlt } from "react-icons/fa";
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
+  hidden: { y: 30 },
   show: (i) => ({
     opacity: 1,
     y: 0,

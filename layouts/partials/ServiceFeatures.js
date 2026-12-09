@@ -12,7 +12,7 @@ import "swiper/css/pagination";
 const ServiceFeatures = ({ services }) => {
   const mounted = useMounted();
   const containerVariants = {
-    hidden: { opacity: 0 },
+    hidden: {},
     visible: {
       opacity: 1,
       transition: {
@@ -22,7 +22,7 @@ const ServiceFeatures = ({ services }) => {
   };
 
   const cardVariants = {
-    hidden: { opacity: 0, y: 40 },
+    hidden: { y: 40 },
     visible: {
       opacity: 1,
       y: 0,
