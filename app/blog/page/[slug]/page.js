@@ -10,7 +10,7 @@ import { breadcrumbSchema, graph, webPageSchema } from "@lib/utils/schema";
 import { buildMetadata, excerpt } from "@lib/utils/seo";
 const { blog_folder } = config.settings;
 
-// Only pre-built pages exist. Anything else (e.g. /posts/page/99) is a 404 instead of
+// Only pre-built pages exist. Anything else (e.g. /blog/page/99) is a 404 instead of
 // a runtime render, which fails on Vercel because /content is not bundled (500 error).
 export const dynamicParams = false;
 

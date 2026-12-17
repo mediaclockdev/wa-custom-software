@@ -3,8 +3,8 @@
 lastmod: 2026-05-28
 title: Mobile App Development Company in Perth
 layout: service
-meta_title: Mobile App Development Company in Perth
-description: High-performance mobile app development for Perth and Western Australia businesses.
+meta_title: Mobile App Development Perth | iOS & Android | WA Software
+description: Custom mobile app development in Perth for iOS and Android. We plan, design, build and launch secure, scalable apps for WA businesses. Get a quote.
 
 banner:
   title: "Mobile App </br> Development in Perth"

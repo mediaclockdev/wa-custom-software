@@ -3,8 +3,8 @@
 lastmod: 2026-06-03
 title: Expert Android App Developers in Perth
 layout: service
-meta_title: Expert Android App Developers in Perth
-description: Custom Android app development services in Perth for secure, scalable, and user-focused products.
+meta_title: Android App Developers Perth | Custom Apps | WA Software
+description: Perth Android app developers building fast, secure custom apps for Google Play, from design and development to launch and support. Request a quote.
 
 banner:
   title: "Android App Development </br> in Perth"

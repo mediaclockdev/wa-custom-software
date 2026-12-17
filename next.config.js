@@ -20,8 +20,8 @@ const nextConfig = {
         destination: "https://wasoftwaredevelopment.com.au/:path*",
         permanent: true,
       },
-      // Page 1 of the blog is /posts; old removed page now lives at /web-design.
-      { source: "/posts/page/1", destination: "/posts", permanent: true },
+      // Page 1 of the blog is /blog; old removed page now lives at /web-design.
+      { source: "/blog/page/1", destination: "/blog", permanent: true },
       { source: "/web-design-perth", destination: "/web-design", permanent: true },
     ];
   },

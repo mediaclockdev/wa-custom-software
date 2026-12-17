@@ -31,7 +31,7 @@ const Breadcrumbs = ({ customTitle }) => {
               // Build absolute path for intermediate links
               const url = `/${pathParts.slice(0, index + 1).join("/")}`;
 
-              // If the URL ends up being /posts/page, we don't want to link to a broken page or show it
+              // If the URL ends up being /blog/page, we don't want to link to a broken page or show it
               if (
                 part === "page" ||
                 (!isNaN(part) && pathParts[index - 1] === "page")
@@ -42,8 +42,8 @@ const Breadcrumbs = ({ customTitle }) => {
               // Humanize slug
               let displayName = part.replace(/-/g, " ");
 
-              // Special map for folder names like 'posts' to 'Blog'
-              if (part.toLowerCase() === "posts") {
+              // Special map for folder names like 'blog' to 'Blog'
+              if (part.toLowerCase() === "blog") {
                 displayName = "Blog";
               }
 

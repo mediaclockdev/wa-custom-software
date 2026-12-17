@@ -3,8 +3,8 @@
 lastmod: 2026-05-28
 title: Perth Growth-Focused Digital Marketing Experts
 layout: service
-meta_title: Digital Marketing Agency in Perth
-description: Data-driven digital marketing services in Perth across SEO, PPC, content, social media, and conversion-focused web growth.
+meta_title: Digital Marketing Perth | SEO & Online Growth | WA Software
+description: Practical guides and insights on mobile apps, web development, custom software and digital growth for Perth and WA businesses.
 
 banner:
   title: "Digital Marketing </br> Agency in Perth"

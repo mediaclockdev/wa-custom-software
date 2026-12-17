@@ -3,8 +3,8 @@
 lastmod: 2026-12-08
 title: Custom Software Development in Perth
 layout: service
-seo_title: Custom Software Development Perth
-description: Custom software development in Perth. We design and build secure, scalable business software, SaaS platforms, ERP/CRM systems and integrations for WA businesses.
+seo_title: Custom Software Development Perth | WA Software
+description: Custom software development for Perth businesses. Scalable business systems, portals and integrations built around how you work. Request a quote.
 
 banner:
   title: "Custom Software </br> Development in Perth"
