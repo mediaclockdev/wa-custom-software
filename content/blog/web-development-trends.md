@@ -2,7 +2,7 @@
 title: Top Web Development Trends Businesses Should Follow in 2026
 image: /images/blog/top.png
 author:
-  name: Emily Carter
+  name: Western Australia
   avatar: /images/author/emily-carter.jpg
 date: 2025-08-05T06:00:00+00:00
 draft: false

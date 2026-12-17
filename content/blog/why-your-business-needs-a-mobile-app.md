@@ -2,7 +2,7 @@
 title: Why Your Business Needs a Mobile App in 2026
 image: /images/blog/mobile.png
 author:
-  name: Jack Thompson
+  name: Western Australia
   avatar: /images/author/jack-thompson.jpg
 date: 2026-02-12T05:00:00Z
 draft: false

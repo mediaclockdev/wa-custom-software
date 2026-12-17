@@ -2,7 +2,7 @@
 title: Common Web Development Mistakes Businesses Should Avoid
 image: /images/blog/common-web.png
 author:
-  name: Emily Carter
+  name: Western Australia
   avatar: /images/author/emily-carter.jpg
 date: 2025-11-18T05:00:00Z
 draft: false

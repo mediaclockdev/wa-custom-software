@@ -2,7 +2,7 @@
 title: How UI UX Design Impacts Your Business Growth
 image: /images/blog/uiux.png
 author:
-  name: Grace Taylor
+  name: Western Australia
   avatar: /images/author/grace-taylor.jpg
 date: 2025-10-22T05:00:00Z
 draft: false

@@ -2,7 +2,7 @@
 title: Next.js vs React Which One Should You Choose for Your Business
 image: /images/blog/next.png
 author:
-  name: Derick Barker
+  name: Western Australia
   avatar: /images/author/derick.jpg
 date: 2025-07-17T05:00:00Z
 draft: false

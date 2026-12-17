@@ -2,7 +2,7 @@
 title: How Digital Marketing Helps Businesses Grow Online
 image: /images/blog/digital.png
 author:
-  name: Noah Mitchell
+  name: Western Australia
   avatar: /images/author/noha-mitchel.jpg
 date: 2026-01-15T05:00:00Z
 draft: false
