@@ -1,4 +1,6 @@
 ---
+# Last real content change (shown in sitemap.xml). Update when you edit this page.
+lastmod: 2026-05-28
 title: Perth Growth-Focused Digital Marketing Experts
 layout: service
 meta_title: Digital Marketing Agency in Perth

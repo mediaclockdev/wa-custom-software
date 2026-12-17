@@ -1,4 +1,6 @@
 ---
+# Last real content change (shown in sitemap.xml). Update when you edit this page.
+lastmod: 2026-12-08
 meta_title: "Web, App & Custom Software Development Perth | WA Software"
 meta_description: "WA Software builds secure, scalable websites, mobile apps and custom software for Perth businesses. 10+ years of experience. Call 0480 080 232."
 banner:

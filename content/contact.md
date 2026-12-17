@@ -1,4 +1,6 @@
 ---
+# Last real content change (shown in sitemap.xml). Update when you edit this page.
+lastmod: 2026-12-08
 title: "Contact"
 meta_title: "Contact WA Software - Perth Software Developers"
 description: "Get in touch with WA Software in Yokine, Perth. Call 0480 080 232 or email info@wasoftware.com.au to discuss your website, mobile app or custom software project."

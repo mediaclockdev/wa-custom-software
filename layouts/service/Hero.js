@@ -23,7 +23,7 @@ export default function Hero({ banner, variant = "home" }) {
   ];
 
   const containerVariants = {
-    hidden: { opacity: 0 },
+    hidden: {},
     visible: {
       opacity: 1,
       transition: { staggerChildren: 0.15, delayChildren: 0.1 },
@@ -31,7 +31,7 @@ export default function Hero({ banner, variant = "home" }) {
   };
 
   const itemVariants = {
-    hidden: { opacity: 0, y: 30 },
+    hidden: { y: 30 },
     visible: {
       opacity: 1,
       y: 0,
@@ -177,7 +177,7 @@ function HomeImage({ banner }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: 40, scale: 0.95 }}
+      initial={{ x: 40, scale: 0.95 }}
       animate={{ opacity: 1, x: 0, scale: 1 }}
       transition={{ duration: 1.2, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
       className="flex lg:mt-0 relative w-full justify-center items-center"
@@ -218,7 +218,7 @@ function AboutImage({ banner }) {
 
   return (
     <motion.div
-      initial={{ opacity: 0, x: -40, scale: 0.95 }}
+      initial={{ x: -40, scale: 0.95 }}
       animate={{ opacity: 1, x: 0, scale: 1 }}
       transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
       className="flex lg:mt-0 relative w-full justify-center items-center"

@@ -194,7 +194,7 @@ const Contact = ({ data }) => {
           className="text-center max-w-3xl mx-auto mb-6"
         >
           <motion.h1
-            initial={{ opacity: 0, y: 40 }}
+            initial={{ y: 40 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7 }}
             className="text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-bold leading-[1.1] text-gray-900 "

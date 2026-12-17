@@ -1,4 +1,6 @@
 ---
+# Last real content change (shown in sitemap.xml). Update when you edit this page.
+lastmod: 2026-05-28
 title: Mobile App Development Company in Perth
 layout: service
 meta_title: Mobile App Development Company in Perth

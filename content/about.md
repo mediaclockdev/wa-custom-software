@@ -1,4 +1,6 @@
 ---
+# Last real content change (shown in sitemap.xml). Update when you edit this page.
+lastmod: 2026-12-08
 title: About WA Software Development Company
 layout: about
 seo_title: About WA Software Development Company | Perth IT Experts

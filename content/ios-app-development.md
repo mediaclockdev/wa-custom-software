@@ -1,4 +1,6 @@
 ---
+# Last real content change (shown in sitemap.xml). Update when you edit this page.
+lastmod: 2026-06-03
 title: iOS App Developers in Perth
 layout: service
 meta_title: iOS App Developers in Perth

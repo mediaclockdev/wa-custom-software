@@ -15,7 +15,7 @@ export const AnimatedText = ({ text = "", delay = 0 }) => {
   };
 
   const child = {
-    hidden: { opacity: 0, y: 20 },
+    hidden: { y: 20 },
     visible: {
       opacity: 1,
       y: 0,
