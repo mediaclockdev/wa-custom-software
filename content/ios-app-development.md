@@ -1,14 +1,15 @@
 ---
 # Last real content change (shown in sitemap.xml). Update when you edit this page.
-lastmod: 2026-06-03
+lastmod: 2026-12-21
 title: iOS App Developers in Perth
 layout: service
 meta_title: iOS App Developers Perth | iPhone & iPad Apps | WA Software
-description: Perth iOS app developers creating polished, secure iPhone and iPad apps for the App Store, from design to launch and ongoing support. Request a quote..
+description: Perth iOS app developers creating polished, secure iPhone and iPad apps for the App Store, from design to launch and ongoing support. Request a quote.
 
 banner:
   title: "iOS App Development </br> in Perth"
   image: /images/service/ios-development/hero.jpg
+  image_alt: Hand holding a smartphone that shows an app with activity charts
   link:
     label: Build Your iOS App
     href: /contact
@@ -24,7 +25,7 @@ brands:
 intro:
   title: iOS App Developers in Perth, Australia
   description: |
-    At WA Development Company, we specialise in building premium iOS applications that empower Perth-based businesses to reach the high-value Apple ecosystem. While global Android holds the largest market share, iOS remains the second most widely used mobile platform and continues to provide strong monetisation and user-loyalty opportunities.<br> </br>Our Perth-based team is experienced in the unique requirements of the Apple ecosystem native iOS development, App Store deployment, Swift/Objective-C architecture, and ongoing support. Whether you’re launching a new app or migrating an existing Android project into iOS, we provide a full suite of services tailored to the Western Australian market and beyond.
+    At WA Software Development, we specialise in building premium iOS applications that empower Perth-based businesses to reach the high-value Apple ecosystem. While global Android holds the largest market share, iOS remains the second most widely used mobile platform and continues to provide strong monetisation and user-loyalty opportunities.<br> </br>Our Perth-based team is experienced in the unique requirements of the Apple ecosystem native iOS development, App Store deployment, Swift/Objective-C architecture, and ongoing support. Whether you’re launching a new app or migrating an existing Android project into iOS, we provide a full suite of services tailored to the Western Australian market and beyond.
 
 services:
   title: iOS App Development Services in Perth
@@ -142,6 +143,13 @@ technologies:
         - Jira
         - Trello
         - Slack
+
+related:
+  title: Related Services
+  list:
+    - /android-app-development
+    - /mobile-app-development
+    - /custom-software-development
 
 faq:
   title: iOS App Development FAQs

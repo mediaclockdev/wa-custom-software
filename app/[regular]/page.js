@@ -11,6 +11,7 @@ import {
   breadcrumbSchema,
   faqSchema,
   graph,
+  serviceName,
   serviceSchema,
   webPageSchema,
 } from "@lib/utils/schema";
@@ -45,10 +46,10 @@ const RegularPages = async ({ params }) => {
     notFound();
   }
   const pageData = await getRegularPage(regular);
-  const { layout, faq } = pageData.frontmatter;
+  const { layout, faq, services } = pageData.frontmatter;
   const seo = seoFields(regular, pageData);
   const name = seo.meta_title || seo.title;
-  const crumbs = [{ name: seo.title, path: seo.path }];
+  const crumbs = [{ name: serviceName(seo.path, seo.title), path: seo.path }];
 
   return (
     <GSAPWrapper>
@@ -60,9 +61,11 @@ const RegularPages = async ({ params }) => {
               title: name,
               type: pageType[layout] || "WebPage",
               crumbs,
+              isService: layout === "service",
             }),
             breadcrumbSchema(seo.path, crumbs),
-            layout === "service" && serviceSchema({ ...seo, name: seo.title }),
+            layout === "service" && 
+              serviceSchema({ ...seo, name: crumbs[0].name, services }),
             faqSchema(seo.path, faq),
           )}
         />
@@ -74,7 +77,7 @@ const RegularPages = async ({ params }) => {
       ) : layout === "contact" ? (
         <Contact data={pageData} />
       ) : layout === "service" ? (
-        <Service data={pageData} />
+        <Service data={pageData} name={crumbs[0].name.replace(" in Perth", "")} />
       ) : (
         <Default data={pageData} />
       )}

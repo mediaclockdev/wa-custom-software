@@ -1,122 +1,65 @@
 "use client";
 
-import { markdownify } from "@lib/utils/textConverter";
+import Section from "@layouts/components/Section";
+import SectionHeader from "@layouts/components/SectionHeader";
 import { motion } from "framer-motion";
-import { useState } from "react";
-import { FiSmartphone, FiMonitor, FiSettings } from "react-icons/fi";
+import { FiMonitor, FiSettings, FiSmartphone } from "react-icons/fi";
 
-const Features = ({ features }) => {
-  const rotations = [-10, 0, 10];
-  const [active, setActive] = useState(null);
+const ICONS = {
+  smartphone: FiSmartphone,
+  monitor: FiMonitor,
+  settings: FiSettings,
+};
 
-  const colors = [
-    {
-      bg: "#ffffff",
-      text: "#24326A",
-      title: "#24326A",
-    },
-    {
-      bg: "#24326A",
-      text: "#ffffff",
-      title: "#ffffff",
-    },
-    {
-      bg: "#fe6019",
-      text: "#ffffff",
-      title: "#ffffff",
-    },
-  ];
+// Three overlapping cards, tilted like a fan from md up and stacked straight on phones.
+const CARDS = [
+  { color: "border border-gray-200 bg-white text-primary", tilt: "md:-rotate-3" },
+  { color: "bg-primary text-white", tilt: "z-10 md:-ml-2" },
+  { color: "bg-secondary text-white", tilt: "md:-ml-2 md:rotate-3" },
+];
 
-  const iconMap = {
-    smartphone: FiSmartphone,
-    monitor: FiMonitor,
-    settings: FiSettings,
-  };
-
+// Shown only when content/_index.md has "features": title, description and a list of
+// { icon: smartphone | monitor | settings, title, content, points }.
+const Features = ({ features, tone }) => {
   if (!features) return null;
 
   return (
-    <section className="section flex items-center">
-      <div className="container text-center">
-        {/* Header */}
-        <div className="animate mb-10">
+    <Section tone={tone} className="overflow-hidden">
+      <SectionHeader title={features.title} description={features.description} />
 
-          {markdownify(
-            features.title,
-            "h2",
-            "mt-2 text-3xl lg:text-5xl tracking-wide bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent",
-          )}
-          {markdownify(
-            features.description,
-            "p",
-            "mt-4 text-base section-title",
-          )}
-        </div>
+      <div className="flex flex-col items-center justify-center gap-4 md:flex-row md:items-stretch md:gap-0 md:px-6 md:py-8">
+        {features.list.map((item, i) => {
+          const { color, tilt } = CARDS[i % CARDS.length];
+          const Icon = ICONS[item.icon];
 
-        {/* Cards */}
-        <div className="relative mt-16 flex flex-col md:flex-row items-center justify-center gap-10 md:gap-0">
-          {features.list.map((item, index) => {
-            const color = colors[index % colors.length];
-            const Icon = iconMap[item.icon];
-
-            return (
+          return (
+            <div
+              key={item.title}
+              className={`relative w-full max-w-[400px] hover:z-20 md:flex-1 ${tilt}`}
+            >
               <motion.div
-                key={index}
-                onMouseEnter={() => setActive(index)}
-                onMouseLeave={() => setActive(null)}
-                initial={{ rotate: rotations[index] || 0 }}
-                whileHover={{
-                  scale: 1.06,
-                  y: -12,
-                  rotate: rotations[index],
-                  boxShadow: "0px 35px 80px rgba(0,0,0,0.18)",
-                }}
+                whileHover={{ scale: 1.04, y: -8 }}
                 transition={{ type: "spring", stiffness: 120, damping: 20 }}
-                className="w-[260px] sm:w-[380px] min-h-[450px] rounded-2xl p-8 shadow-xl cursor-pointer relative"
-                style={{
-                  background: color.bg,
-                  color: color.text,
-                  zIndex: active === index ? 5 : index === 1 ? 3 : 1,
-                  marginLeft:
-                    index === 1 ? "-40px" : index === 2 ? "-40px" : "0",
-                }}
+                className={`h-full rounded-2xl p-6 text-left shadow-lg lg:p-8 ${color}`}
               >
-                <div className="flex flex-col justify-between h-full text-left">
-                  {Icon && <Icon size={40} className="mb-6" />}
-
-                  <h3
-                    className="text-3xl font-semibold leading-tight"
-                    style={{ color: color.title }}
-                  >
-                    {item.title}
-                  </h3>
-
-                  <p className="text-lg opacity-80 mt-4">{item.content}</p>
-
-                  {/* Bullet points */}
-                  <ul className="mt-4 space-y-2">
-                    {item.points?.map((point, i) => (
-                      <li key={i} className="text-base flex items-start gap-2">
-                        <span
-                          className="mt-[2px]"
-                          style={{ color: color.bullet }}
-                        >
-                          •
-                        </span>
-                        <span>{point}</span>
-                      </li>
+                {Icon && <Icon aria-hidden="true" size={36} className="mb-4" />}
+                <h3 className="text-2xl font-semibold leading-tight text-current lg:text-3xl">
+                  {item.title}
+                </h3>
+                <p className="mt-3 text-lg leading-normal">{item.content}</p>
+                {item.points?.length > 0 && (
+                  <ul className="mt-4 list-disc space-y-1 pl-5 text-base">
+                    {item.points.map((point) => (
+                      <li key={point}>{point}</li>
                     ))}
                   </ul>
-                </div>
-
-                {/* glow */}
-                <div className="absolute inset-0 rounded-2xl pointer-events-none opacity-0 hover:opacity-100 transition duration-300 shadow-[0_20px_60px_rgba(0,0,0,0.15)]"></div>
+                )}
               </motion.div>
-            );
-          })}
-        </div>
+            </div>
+          );
+        })}
       </div>
-    </section>
+    </Section>
   );
 };
 

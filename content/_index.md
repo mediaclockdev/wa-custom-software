@@ -1,45 +1,70 @@
 ---
 # Last real content change (shown in sitemap.xml). Update when you edit this page.
-lastmod: 2026-12-08
-meta_title: "Software, Mobile App & Web Development Perth | WA Software"
-meta_description: "WA Software builds custom software, mobile apps and websites for Perth businesses. From initial planning to development, we create digital solutions tailored to your requirements. Request a quote."
+lastmod: 2026-12-21
+meta_title: "Custom Software & App Development Perth | WA Software"
+meta_description: "WA Software designs and builds custom software, websites and mobile apps for Perth and WA businesses. Talk to our local team and get a quote."
 banner:
-  title: "WA Development </br> in Perth"
-  description: We provide web, mobile app and IT services in Perth. With 10+ years of experience, we build secure, scalable and high-performing digital solutions for long-term business growth.
+  title: "Custom Software, Web & Mobile App Development </br> in Perth"
+  description: We help businesses across Perth and Western Australia improve their operations through custom software, mobile applications and practical digital solutions.
   image: "/images/hero/hero.jpeg"
+  image_alt: WA Software Development reception area with a timber front desk and the company logo on the wall
+  image_labels: # floating cards on the photo: top, bottom
+    - Mobile Apps
+    - Custom Software
   link:
-    label: Get in Touch
-    href: "tel:0480080232"
+    label: Be our next happy client
+    href: "tel:+61480080232"
+  link_secondary:
+    label: Free Consultation
+    href: "#enquiry"
+
+#trusted by (logo slider below the hero; "name" is the image alt text)
+trusted_by:
+  title: Trusted By
+  logos:
+    - name: T logo
+      image: /images/clients/t-logo.webp
+    - name: NextNite
+      image: /images/clients/nextnite.webp
+    - name: Government of Western Australia
+      image: /images/clients/government-of-western-australia.webp
+    - name: Devoted Health
+      image: /images/clients/devoted-health.webp
+    - name: CharterCARE Health Services
+      image: /images/clients/chartercare.webp
 
 #services
 services:
   title: Our Digital Services in Perth
   list:
-    - title: Mobile App Development in Perth
-      description: We develop robust and functional mobile applications that are designed to fulfil the real needs of businesses. Our focus goes beyond aesthetics; we prioritise performance, usability, and scalability to ensure your mobile app delivers measurable value.
+    - title: Mobile App Development
+      link: /mobile-app-development
+      description: We design and develop reliable, easy-to-use mobile apps that meet real business needs, perform well and scale as your business grows.
       items:
         - Android App Development
         - iOS App Development
         - Custom Mobile Application Development
 
-    - title: Professional Web Development Services in Perth
-      description: With more than 8+ years of experience, we deliver professional web design and development in Perth that supports business growth. Our websites are built to be fast, secure, and adaptable as your business evolves.
+    - title: Custom Software Development
+      link: /custom-software-development
+      description: We build tailored software solutions that simplify business operations, improve efficiency and support your business growth.
       items:
-        - Custom Web Design
-        - Web Development Solutions
-        - Secure and Scalable Website Builds
+        - Business Process Automation
+        - Web Application Development
+        - Custom Business Software
 
-    - title: IT Services in Perth, WA
-      description: We provide reliable and cost-effective IT services in Perth, helping businesses stay connected, efficient, and prepared for future technology needs. With over 12 years of experience, our IT solutions are designed to support daily operations and long-term planning.
+    - title: Automation & Integration
+      link: /custom-software-development # no page of its own yet
+      description: We help businesses streamline operations by automating repetitive tasks and connecting systems, improving efficiency and simplifying everyday workflows.
       items:
-        - Reliable IT Support
-        - Business Connectivity and System Efficiency
-        - Ongoing Technical Assistance
+        - Software & System Integration
+        - Workflow Automation
+        - Business Process Automation
 
 #process
 process:
-  title: Why Choose WA Development
-  description: With over 8 years of expertise across web design, mobile app development, and IT services, we follow a structured approach to ensure quality results.
+  title: Why Businesses Choose WA Software Development
+  description: From understanding your business requirements to developing and launching the solution, we follow a structured approach focused on quality, usability and long-term business value.
   steps:
     - title: Analyse
       content: We assess project requirements, define strategies, select suitable technologies and carefully plan development processes.
@@ -77,7 +102,7 @@ faq:
   title: Frequently Asked Questions
   list:
     - q: Do you provide services in Perth, Western Australia?
-      a: Yes. We provide mobile app development, web development and IT support services for businesses located in Perth and across Western Australia.
+      a: Yes. We provide mobile app development, web development and custom software services for businesses located in Perth and across Western Australia.
 
     - q: What type of mobile apps do you develop?
       a: We create Android, iOS, and custom mobile apps that are customized to the specific requirements of your business.
@@ -89,4 +114,58 @@ faq:
 
     - q: How do you ensure quality before launch?
       a: We follow a well-planned design and test procedure solving issues and including feedback prior to the launch.
+
+#discovery session (call to action; "services" is the moving background text)
+discovery:
+  title: Book a Free Project Discovery Session
+  description: Tell us what you want to build. We'll talk through your goals, your options and the best next step.
+  button:
+    label: Free Consultation
+    href: "#enquiry"
+  services:
+    - Custom Software
+    - Mobile Apps
+    - Web Development
+    - Automation
+    - iOS Apps
+    - Web Design
+    - Android Apps
+    - System Integration
+    - Digital Marketing
+
+#platforms (logos are set by name in layouts/partials/Platforms.js)
+platforms:
+  title: We Work With the World's Biggest Platforms
+  list:
+    - AWS
+    - Microsoft Azure
+    - Google Cloud
+    - Firebase
+    - Apple App Store
+    - Google Play
+    - WordPress
+    - WooCommerce
+    - Google Ads
+    - Meta
+
+#enquiry form (phone and email come from config/config.json)
+enquiry:
+  title: Let's Talk About Your Project
+  description: Share a few details to set up your free session.
+  hours: Mon – Fri, 9:00 AM – 6:00 PM
+  button: Request My Free Session
+  steps:
+    - title: Tell us what you need
+      text: A short summary is enough to get started.
+    - title: We get back to you
+      text: Usually within 24 hours, to arrange a time.
+    - title: Your free discovery session
+      text: We talk through your goals and options.
+  services:
+    - Custom Software
+    - Mobile App
+    - Website
+    - Automation & Integration
+    - Digital Marketing
+    - Not sure yet
 ---

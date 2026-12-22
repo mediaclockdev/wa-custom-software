@@ -1,6 +1,14 @@
 import { NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 
+// Visitors' text goes into HTML emails, so show any tags as plain text
+const escapeHtml = (value) =>
+  String(value ?? "").replace(
+    /[&<>"']/g,
+    (char) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[char],
+  );
+
 export async function POST(request) {
   try {
     const body = await request.json();
@@ -29,6 +37,15 @@ export async function POST(request) {
         ? selectedServices.join(", ")
         : "Not specified";
 
+    const safe = {
+      name: escapeHtml(name),
+      companyName: escapeHtml(companyName),
+      email: escapeHtml(email),
+      phone: escapeHtml(phone),
+      description: escapeHtml(description),
+      services: escapeHtml(servicesText),
+    };
+
     const message = {
       from: process.env.SMTP_EMAIL,
       to: process.env.RECEIVER_EMAIL || process.env.SMTP_EMAIL,
@@ -44,29 +61,29 @@ export async function POST(request) {
             <div style="margin-bottom: 20px;">
               <p style="margin: 0 0 10px; font-size: 15px; color: #4b5563;">
                 <strong style="color: #111827; display: inline-block; width: 100px;">Name:</strong> 
-                ${name}
+                ${safe.name}
               </p>
               <p style="margin: 0 0 10px; font-size: 15px; color: #4b5563;">
                 <strong style="color: #111827; display: inline-block; width: 100px;">Company:</strong> 
-                ${companyName || "N/A"}
+                ${safe.companyName || "N/A"}
               </p>
               <p style="margin: 0 0 10px; font-size: 15px; color: #4b5563;">
                 <strong style="color: #111827; display: inline-block; width: 100px;">Email:</strong> 
-                <a href="mailto:${email}" style="color: #3b82f6; text-decoration: none;">${email}</a>
+                <a href="mailto:${safe.email}" style="color: #3b82f6; text-decoration: none;">${safe.email}</a>
               </p>
               <p style="margin: 0 0 10px; font-size: 15px; color: #4b5563;">
                 <strong style="color: #111827; display: inline-block; width: 100px;">Phone:</strong> 
-                ${phone || "Not provided"}
+                ${safe.phone || "Not provided"}
               </p>
               <p style="margin: 0 0 10px; font-size: 15px; color: #4b5563;">
                 <strong style="color: #111827; display: inline-block; width: 100px;">Services:</strong> 
-                <span style="background-color: #eff6ff; color: #1d4ed8; padding: 4px 10px; border-radius: 9999px; font-size: 13px; font-weight: 500;">${servicesText}</span>
+                <span style="background-color: #eff6ff; color: #1d4ed8; padding: 4px 10px; border-radius: 9999px; font-size: 13px; font-weight: 500;">${safe.services}</span>
               </p>
             </div>
 
             <div style="margin-top: 30px;">
               <h3 style="color: #111827; font-size: 16px; margin-bottom: 12px;">Message:</h3>
-              <div style="background-color: #f3f4f6; padding: 20px; border-radius: 6px; border-left: 4px solid #3b82f6; color: #374151; font-size: 15px; line-height: 1.6; white-space: pre-wrap;">${description}</div>
+              <div style="background-color: #f3f4f6; padding: 20px; border-radius: 6px; border-left: 4px solid #3b82f6; color: #374151; font-size: 15px; line-height: 1.6; white-space: pre-wrap;">${safe.description}</div>
             </div>
             
             <div style="margin-top: 30px; padding-top: 20px; border-top: 1px solid #e5e7eb; text-align: center;">
@@ -94,7 +111,7 @@ export async function POST(request) {
             </h2>
             
             <p style="color: #4b5563; font-size: 16px; line-height: 1.6;">
-              Hi ${name},
+              Hi ${safe.name},
             </p>
             <p style="color: #4b5563; font-size: 16px; line-height: 1.6;">
               We have received your message and our team will get back to you as soon as possible.
@@ -129,6 +146,7 @@ export async function POST(request) {
         { status: 200 },
       );
     } catch (error) {
+      console.error("Contact email failed:", error);
       return NextResponse.json(
         { error: "Failed to send email." },
         { status: 500 },

@@ -3,7 +3,7 @@ import ClientShell from "@layouts/components/ClientShell";
 import JsonLd from "@layouts/components/JsonLd";
 import { graph, organizationSchema, websiteSchema } from "@lib/utils/schema";
 import { siteUrl } from "@lib/utils/seo";
-import "../styles/style.scss";
+import "../styles/style.css";
 import { Instrument_Sans } from "next/font/google";
 
 const instrumentSans = Instrument_Sans({

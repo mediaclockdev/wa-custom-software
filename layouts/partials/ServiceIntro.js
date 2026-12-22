@@ -2,9 +2,10 @@
 
 import { motion } from "framer-motion";
 import { markdownify } from "@lib/utils/textConverter";
+import Section from "@layouts/components/Section";
 import SectionHeader from "@layouts/components/SectionHeader";
 
-const ServiceIntro = ({ intro }) => {
+const ServiceIntro = ({ intro, tone }) => {
   if (!intro) return null;
 
   const containerVariants = {
@@ -21,42 +22,35 @@ const ServiceIntro = ({ intro }) => {
   };
 
   return (
-    <section className="relative section bg-white border-b border-gray-100">
-
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-primary/5 rounded-full blur-[130px] -z-10 mix-blend-multiply"></div>
-      </div>
-
-      <div className="container mx-auto relative z-10">
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-          className="grid lg:grid-cols-12 lg:gap-20 items-start relative"
-        >
-          <div className="lg:col-span-5 flex flex-col items-center text-center lg:items-start lg:text-left lg:sticky lg:top-32 lg:h-max z-20 transition-all duration-300">
+    <Section tone={tone}>
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-100px" }}
+        className="grid lg:grid-cols-12 lg:gap-20 items-start relative"
+      >
+        <div className="lg:col-span-5 flex flex-col items-center text-center lg:items-start lg:text-left lg:sticky lg:top-32 lg:h-max z-20 transition-all duration-300">
 
 
-            <SectionHeader
-              title={intro.title}
-              className="text-center lg:text-start !mb-6 lg:!mb-10"
-            />
-          </div>
-          <div className="lg:col-span-7 flex flex-col lg:pl-12 lg:border-l border-gray-200 mt-4 lg:mt-0">
-            {intro.description && (
-              <motion.div variants={itemVariants}>
-                {markdownify(
-                  intro.description.replace(/(<\/?br\s*\/?>[\s]*)+/gi, '\n\n'),
-                  "div",
-                  "text-base sm:text-lg text-center lg:text-left lg:text-xl text-gray-700 leading-relaxed [&>p]:mb-4 lg:[&>p]:mb-6 last:[&>p]:mb-0"
-                )}
-              </motion.div>
-            )}
-          </div>
-        </motion.div>
-      </div>
-    </section>
+          <SectionHeader
+            title={intro.title}
+            className="text-center lg:text-start !mb-6 lg:!mb-10"
+          />
+        </div>
+        <div className="lg:col-span-7 flex flex-col lg:pl-12 lg:border-l border-gray-200 mt-4 lg:mt-0">
+          {intro.description && (
+            <motion.div variants={itemVariants}>
+              {markdownify(
+                intro.description.replace(/(<\/?br\s*\/?>[\s]*)+/gi, '\n\n'),
+                "div",
+                "text-base sm:text-lg text-center lg:text-left lg:text-xl text-gray-700 leading-relaxed [&>p]:mb-4 lg:[&>p]:mb-6 last:[&>p]:mb-0"
+              )}
+            </motion.div>
+          )}
+        </div>
+      </motion.div>
+    </Section>
   );
 };
 

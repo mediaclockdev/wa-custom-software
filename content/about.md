@@ -1,7 +1,7 @@
 ---
 # Last real content change (shown in sitemap.xml). Update when you edit this page.
-lastmod: 2026-12-08
-title: About WA Software Development Company
+lastmod: 2026-12-21
+title: About WA Software Development
 layout: about
 seo_title: About WA Software | Perth Software & App Developers
 description: Meet WA Software, a Yokine-based team delivering custom software, mobile app and website development for Perth businesses. We build digital solutions tailored to your business needs.
@@ -9,26 +9,27 @@ description: Meet WA Software, a Yokine-based team delivering custom software, m
 banner:
   title: "About <br /> Us"
   image: /images/about/about.jpeg
-  content: WA Software Development Company offers professional digital and IT services that help businesses
+  image_alt: WA Software Development office lounge with two blue armchairs beneath the company logo
+  content: WA Software Development offers professional digital and software services that help businesses
   link:
     label: Contact Us
-    href: "tel:0480080232"
-  description: WA Software Development Company offers digital and IT services that help businesses increase the online visibility of their business, automate manual tasks and use effective technology solutions. We collaborate with companies across Perth as well as Western Australia, delivering practical and flexible digital solutions
+    href: "tel:+61480080232"
+  description: WA Software Development offers digital and software services that help businesses increase the online visibility of their business, automate manual tasks and use effective technology solutions. We collaborate with companies across Perth as well as Western Australia, delivering practical and flexible digital solutions.
 
 intro:
   title: iOS App Developers in Perth, Australia
   description: |
-    At WA Development Company, we specialise in building premium iOS applications that empower Perth-based businesses to reach the high-value Apple ecosystem. While global Android holds the largest market share, iOS remains the second most widely used mobile platform and continues to provide strong monetisation and user-loyalty opportunities.<br> </br>Our Perth-based team is experienced in the unique requirements of the Apple ecosystem native iOS development, App Store deployment, Swift/Objective-C architecture, and ongoing support. Whether you’re launching a new app or migrating an existing Android project into iOS, we provide a full suite of services tailored to the Western Australian market and beyond.
+    At WA Software Development, we specialise in building premium iOS applications that empower Perth-based businesses to reach the high-value Apple ecosystem. While global Android holds the largest market share, iOS remains the second most widely used mobile platform and continues to provide strong monetisation and user-loyalty opportunities.<br> </br>Our Perth-based team is experienced in the unique requirements of the Apple ecosystem native iOS development, App Store deployment, Swift/Objective-C architecture, and ongoing support. Whether you’re launching a new app or migrating an existing Android project into iOS, we provide a full suite of services tailored to the Western Australian market and beyond.
 
 #about
 about:
-  title: Professional IT Solutions in Western Australia
-  description: WA Software Development Company is led by Kiran Kumar Patel, delivering professional IT solutions including web application development, mobile application development, business automation and digital marketing services.
-  content: With more than eight years of industry experience, we support small and large businesses seeking reliable, secure and scalable IT solutions tailored to their operational requirements.
+  title: Professional Software Solutions in Western Australia
+  description: WA Software Development is led by Kiran Kumar Patel, delivering professional digital solutions including web application development, mobile application development, business automation and digital marketing services.
+  content: With hands-on industry experience, we support small and large businesses seeking reliable, secure and scalable software solutions tailored to their operational requirements.
 
 #services
 services:
-  title: Our Digital & IT Services
+  title: Our Digital & Software Services
   list:
     - title: Software & Web Development
       content: We help businesses build and expand their online presence by developing custom websites and web-based apps that are designed to meet business objectives.
@@ -65,10 +66,10 @@ process:
 #clients
 clients:
   title: Supporting Businesses Across Western Australia
-  href: "tel:0480080232"
+  href: "tel:+61480080232"
   list:
     - Small businesses looking to build an online presence
     - Businesses seeking custom software and automation
-    - Companies requiring reliable IT solutions
+    - Companies requiring reliable software solutions
     - Organisations across Perth and Western Australia
 ---

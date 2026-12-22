@@ -1,136 +1,94 @@
 "use client";
 
-import { motion } from "framer-motion";
+import Link from "next/link";
 import { useState } from "react";
+import { FaArrowRight } from "react-icons/fa6";
+import Section from "./Section";
 import SectionHeader from "./SectionHeader";
 
-const ServicePanel = ({ services }) => {
+// One set of cards for every screen size: stacked on mobile, three equal columns
+// from lg up. Cards grow to fit their text, so nothing is hidden until hover;
+// hovering on desktop only moves the highlight. The title link covers the whole card.
+const ServicePanel = ({ services, tone }) => {
   const [active, setActive] = useState(0);
 
-  const container = {
-    hidden: {},
-    show: {
-      transition: {
-        staggerChildren: 0.12,
-        delayChildren: 0.1,
-      },
-    },
-  };
-
-  const item = {
-    hidden: { y: 10 },
-    show: {
-      opacity: 1,
-      y: 0,
-      transition: {
-        duration: 0.35,
-        ease: "easeOut",
-      },
-    },
-  };
-
   return (
-    <section className="section flex items-center">
-      <div className="container text-center">
-        <SectionHeader
-          title={services.title}
-          description={services.description}
-        />
+    <Section tone={tone} className="text-center">
+      <SectionHeader
+        title={services.title}
+        description={services.description}
+      />
 
-        <div className="lg:hidden space-y-4 lg:space-y-8">
-          {services.list.map((service, index) => (
-            <div key={index} className="rounded-xl border border-gray-200 p-6">
-              <h3 className="text-2xl font-semibold text-[#24326A] mb-3">
-                {service.title}
-              </h3>
+      <div className="grid gap-4 lg:grid-cols-3">
+        {services.list.map((service, index) => {
+          const isActive = active === index;
 
-              <p className="text-gray-600 mb-4 text-lg">{service.description}</p>
+          return (
+            <div
+              key={index}
+              onMouseEnter={() => setActive(index)}
+              onFocus={() => setActive(index)}
+              className="group relative overflow-hidden rounded-2xl border border-gray-200 bg-white focus-within:ring-2 focus-within:ring-primary focus-within:ring-offset-2"
+            >
+              {/* Highlight (desktop) */}
+              <div
+                className={`absolute inset-0 hidden bg-gradient-to-br from-primary to-secondary transition-opacity duration-500 lg:block ${
+                  isActive ? "opacity-100" : "opacity-0"
+                }`}
+              />
 
-              <ul className="space-y-2">
-                {service.items.map((item, i) => (
-                  <li
-                    key={i}
-                    className="flex items-start gap-2 text-md text-gray-700 text-left"
-                  >
-                    <span className="w-2 h-2 mt-2 shrink-0 rounded-full bg-[#fe6019]" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-
-        <div className="hidden  lg:flex lg:h-[650px] xl:h-[530px] gap-4">
-          {services.list.map((service, index) => {
-            const isActive = active === index;
-
-            return (
-              <motion.div
-                key={index}
-                layout
-                onMouseEnter={() => setActive(index)}
-                className="relative overflow-hidden rounded-2xl cursor-pointer"
-                animate={{
-                  flex: isActive ? 2 : 1,
-                }}
-                transition={{
-                  duration: 0.5,
-                  ease: "easeInOut",
-                }}
-              >
-                {/* Background */}
-                <div
-                  className={`absolute inset-0 transition-all duration-500 ${isActive
-                    ? "bg-gradient-to-br from-[#24326A] to-[#fe6019]"
-                    : "bg-gray-100"
-                    }`}
-                />
-
-                {/* Content */}
-                <div className="relative p-10 flex flex-col justify-start">
-                  <h3
-                    className={`text-3xl font-semibold transition ${isActive ? "text-white" : "text-[#24326A]"
-                      } break-words`}
+              {/* Content */}
+              <div className="relative flex h-full flex-col p-6 xl:p-8">
+                <h3
+                  className={`mb-3 break-words text-2xl font-semibold text-primary transition-colors duration-500 lg:mb-6 xl:text-3xl ${
+                    isActive ? "lg:text-white" : ""
+                  }`}
+                >
+                  <Link
+                    href={service.link}
+                    className="outline-none after:absolute after:inset-0"
                   >
                     {service.title}
-                  </h3>
+                  </Link>
+                </h3>
 
-                  <motion.div
-                    variants={container}
-                    initial="hidden"
-                    animate={isActive ? "show" : "hidden"}
-                    className="mt-6"
-                  >
-                    <motion.p
-                      variants={item}
-                      className={`my-6 text-lg ${isActive ? "text-white/90" : "text-gray-600"
-                        }`}
+                <p
+                  className={`mb-4 text-lg text-gray-600 transition-colors duration-500 lg:mb-6 ${
+                    isActive ? "lg:text-white/90" : ""
+                  }`}
+                >
+                  {service.description}
+                </p>
+
+                <ul className="space-y-2">
+                  {service.items.map((itemText, i) => (
+                    <li
+                      key={i}
+                      className={`flex items-start gap-2 text-left text-gray-700 transition-colors duration-500 lg:text-lg ${
+                        isActive ? "lg:text-white" : ""
+                      }`}
                     >
-                      {service.description}
-                    </motion.p>
+                      <span className="mt-2 h-2 w-2 shrink-0 rounded-full bg-secondary lg:mt-2.5 lg:bg-current" />
+                      <span>{itemText}</span>
+                    </li>
+                  ))}
+                </ul>
 
-                    <motion.ul className="space-y-2" variants={container}>
-                      {service.items.map((itemText, i) => (
-                        <motion.li
-                          key={i}
-                          variants={item}
-                          className={`flex items-start gap-2 text-lg text-left ${isActive ? "text-white" : "text-gray-700"
-                            }`}
-                        >
-                          <span className="w-2 h-2 mt-2.5 shrink-0 rounded-full bg-current"></span>
-                          <span>{itemText}</span>
-                        </motion.li>
-                      ))}
-                    </motion.ul>
-                  </motion.div>
-                </div>
-              </motion.div>
-            );
-          })}
-        </div>
+                <span
+                  aria-hidden="true"
+                  className={`mt-auto flex items-center justify-center gap-2 pt-6 font-semibold text-primary transition-colors duration-500 ${
+                    isActive ? "lg:text-white" : ""
+                  }`}
+                >
+                  Learn more
+                  <FaArrowRight className="text-sm transition-transform duration-300 group-hover:translate-x-1" />
+                </span>
+              </div>
+            </div>
+          );
+        })}
       </div>
-    </section>
+    </Section>
   );
 };
 

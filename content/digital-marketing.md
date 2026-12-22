@@ -1,14 +1,15 @@
 ---
 # Last real content change (shown in sitemap.xml). Update when you edit this page.
-lastmod: 2026-05-28
+lastmod: 2026-12-21
 title: Perth Growth-Focused Digital Marketing Experts
 layout: service
 meta_title: Digital Marketing Perth | SEO & Online Growth | WA Software
-description: Practical guides and insights on mobile apps, web development, custom software and digital growth for Perth and WA businesses.
+description: Digital marketing agency in Perth helping WA businesses grow online with SEO, paid ads, social media and content. Talk to our local team and get a quote.
 
 banner:
   title: "Digital Marketing </br> Agency in Perth"
   image: /images/service/digital-marketing/hero.jpg
+  image_alt: Marketing team meeting around a table with laptops and printed reports
   link:
     label: Grow Your Business
     href: /contact
@@ -23,7 +24,7 @@ brands:
 intro:
   title: Perth’s Growth-Focused Digital Marketing Experts
   description: |
-    If your company is ready for growth, WA is here to help you make it happen. As Perth's digital marketing growth experts, we blend the deep WA market knowledge with the most effective digital strategies that yield concrete outcomes. Our team isn't a believer in general marketing. Each campaign is customized to your objectives, audience and industry to ensure maximum impact.<br> </br>We've helped start-ups expand faster, increased the flow of leads for businesses that provide services and generated higher ROI for eCommerce companies. Through close collaboration with Perth businesses, WA ensures every campaign is a success in delivering visibility, engagement and a real increase in revenue.
+    If your company is ready for growth, WA Software Development is here to help you make it happen. As Perth's digital marketing growth experts, we blend the deep WA market knowledge with the most effective digital strategies that yield concrete outcomes. Our team isn't a believer in general marketing. Each campaign is customized to your objectives, audience and industry to ensure maximum impact.<br> </br>We've helped start-ups expand faster, increased the flow of leads for businesses that provide services and generated higher ROI for eCommerce companies. Through close collaboration with Perth businesses, WA Software Development ensures every campaign is a success in delivering visibility, engagement and a real increase in revenue.
 
 services:
   title: Digital Marketing Services in Perth
@@ -117,7 +118,7 @@ services:
       url: /images/service/digital-marketing/web-dev.webp
 
 why:
-  title: Why Perth Brands Partner With WA Development Company
+  title: Why Perth Brands Partner With WA Software Development
   list:
     - title: Local WA Insight
       content: Our Perth-based team understands local search behaviour, suburb-level intent, and WA competitive dynamics.
@@ -155,6 +156,13 @@ industries:
       content: Rank higher in local search results and generate direct inquiries from nearby customers.
     - title: Manufacturers & Exporters
       content: Strengthen your digital presence and attract high-value B2B opportunities.
+
+related:
+  title: Related Services
+  list:
+    - /web-design
+    - /web-development
+    - /mobile-app-development
 
 faq:
   title: Digital Marketing FAQs

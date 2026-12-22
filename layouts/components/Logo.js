@@ -4,7 +4,7 @@ import Link from "next/link";
 
 const Logo = ({ src, className }) => {
   // destructuring items from config object
-  const { logo, logo_width, logo_height, logo_text, title } = config.site;
+  const { logo, logo_width, logo_height, logo_text, business_name } = config.site;
 
   return (
     <Link href="/" className={`navbar-brand block ${className || ""}`}>
@@ -13,8 +13,10 @@ const Logo = ({ src, className }) => {
           width={logo_width.replace("px", "") * 2}
           height={logo_height.replace("px", "") * 2}
           src={src ? src : logo}
-          alt={title}
-          priority
+          alt={business_name}
+          // Load straight away, but leave high priority to the page's hero image
+          loading="eager"
+          sizes={`${logo_width.replace("px", "")}px`}
           style={{
             height: "auto",
             width: logo_width.replace("px", "") + "px",
@@ -24,7 +26,7 @@ const Logo = ({ src, className }) => {
       ) : logo_text ? (
         logo_text
       ) : (
-        title
+        business_name
       )}
     </Link>
   );

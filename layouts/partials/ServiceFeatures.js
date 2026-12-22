@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import Section from "@layouts/components/Section";
 import SectionHeader from "@layouts/components/SectionHeader";
 import { Swiper, SwiperSlide } from "swiper/react";
 import useMounted from "@lib/hooks/useMounted";
@@ -9,7 +10,7 @@ import { Pagination, Autoplay } from "swiper";
 import "swiper/css";
 import "swiper/css/pagination";
 
-const ServiceFeatures = ({ services }) => {
+const ServiceFeatures = ({ services, tone }) => {
   const mounted = useMounted();
   const containerVariants = {
     hidden: {},
@@ -35,83 +36,81 @@ const ServiceFeatures = ({ services }) => {
   };
 
   return (
-    <section className="section relative z-10 overflow-hidden">
-      <div className="container">
-        <div className="text-center mb-8 lg:mb-12">
-          <SectionHeader
-            title={services.title}
-            description={services.description}
-          />
-        </div>
-
-        {/* Features Slider */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "0px" }}
-        >
-          <Swiper
-            key={mounted ? "loop" : "static"}
-            modules={[Pagination, Autoplay]}
-            spaceBetween={24}
-            pagination={{ clickable: true }}
-            autoplay={{ delay: 3000, disableOnInteraction: false }}
-            speed={800}
-            loop={mounted}
-            grabCursor={true}
-            breakpoints={{
-              320: { slidesPerView: 1 },
-              768: { slidesPerView: 2 },
-              1024: { slidesPerView: 3 },
-            }}
-            className="pb-12"
-          >
-            {services.list.map((item, index) => (
-              <SwiperSlide key={index} className="!h-auto">
-                <motion.div
-                  variants={cardVariants}
-                  className="group bg-white rounded-[2rem] overflow-hidden shadow-sm hover:shadow-md border border-primary/10 transition-all duration-500 hover:-translate-y-2 flex flex-col h-full relative"
-                >
-                  <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-0"></div>
-
-                  <div className="relative w-full aspect-[4/3] overflow-hidden bg-slate-50 z-10">
-                    {item.url ? (
-                      <Image
-                        src={item.url}
-                        alt={item.title || "Feature Image"}
-                        fill
-                        className="object-cover transition-transform duration-700 group-hover:scale-110"
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-gray-400 font-medium">
-                        <svg className="w-12 h-12 mb-2 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
-                        </svg>
-                      </div>
-                    )}
-
-                    <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/40 to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                  </div>
-
-                  <div className="p-4 lg:p-6 flex flex-col flex-grow relative z-10 bg-white">
-                    <div className="mb-4">
-                      <h3 className="text-2xl font-bold text-gray-900 group-hover:text-primary transition-colors duration-300">
-                        {item.title}
-                      </h3>
-                    </div>
-                    <p className="text-lg text-gray-600 leading-normal max-w-none transition-all duration-300">
-                      {item.content}
-                    </p>
-                  </div>
-                </motion.div>
-              </SwiperSlide>
-            ))}
-          </Swiper>
-        </motion.div>
+    <Section tone={tone} className="overflow-hidden">
+      <div className="text-center mb-8 lg:mb-12">
+        <SectionHeader
+          title={services.title}
+          description={services.description}
+        />
       </div>
-    </section>
+
+      {/* Features Slider */}
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "0px" }}
+      >
+        <Swiper
+          key={mounted ? "loop" : "static"}
+          modules={[Pagination, Autoplay]}
+          spaceBetween={24}
+          pagination={{ clickable: true }}
+          autoplay={{ delay: 3000, disableOnInteraction: false }}
+          speed={800}
+          loop={mounted}
+          grabCursor={true}
+          breakpoints={{
+            320: { slidesPerView: 1 },
+            768: { slidesPerView: 2 },
+            1024: { slidesPerView: 3 },
+          }}
+          className="pb-12"
+        >
+          {services.list.map((item, index) => (
+            <SwiperSlide key={index} className="!h-auto">
+              <motion.div
+                variants={cardVariants}
+                className="group bg-white rounded-[2rem] overflow-hidden shadow-sm hover:shadow-md border border-primary/10 transition-all duration-500 hover:-translate-y-2 flex flex-col h-full relative"
+              >
+                <div className="absolute inset-0 bg-gradient-to-b from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none z-0"></div>
+
+                <div className="relative w-full aspect-[4/3] overflow-hidden bg-slate-50 z-10">
+                  {item.url ? (
+                    <Image
+                      src={item.url}
+                      alt={item.title || "Feature Image"}
+                      fill
+                      className="object-cover transition-transform duration-700 group-hover:scale-110"
+                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    />
+                  ) : (
+                    <div className="w-full h-full flex items-center justify-center text-gray-400 font-medium">
+                      <svg className="w-12 h-12 mb-2 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path>
+                      </svg>
+                    </div>
+                  )}
+
+                  <div className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/40 to-transparent pointer-events-none opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+                </div>
+
+                <div className="p-4 lg:p-6 flex flex-col flex-grow relative z-10 bg-white">
+                  <div className="mb-4">
+                    <h3 className="text-2xl font-bold text-gray-900 group-hover:text-primary transition-colors duration-300">
+                      {item.title}
+                    </h3>
+                  </div>
+                  <p className="text-lg text-gray-600 leading-normal max-w-none transition-all duration-300">
+                    {item.content}
+                  </p>
+                </div>
+              </motion.div>
+            </SwiperSlide>
+          ))}
+        </Swiper>
+      </motion.div>
+    </Section>
   );
 };
 

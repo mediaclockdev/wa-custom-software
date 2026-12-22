@@ -1,6 +1,7 @@
 {
   "site": {
     "title": "WA Software",
+    "business_name": "WA Software Development",
     "base_url": "https://wasoftwaredevelopment.com.au",
     "favicon": "/images/favicon.ico",
     "logo": "/images/logo.png",
@@ -19,8 +20,8 @@
     "tag_manager_id": "GTM-WNV8FQMP",
     "ga_measurement_id": "G-41GB9NCN85",
     "contact_form_action": "#",
-    "footer_content": "WA is a software development company specializing in high-performance, custom software solutions for Perth businesses.",
-    "copyright": "All rights reserved by WA Software"
+    "footer_content": "WA Software Development is a Perth company specializing in high-performance, custom software solutions for Perth businesses.",
+    "copyright": "All rights reserved by WA Software Development"
   },
 
   "contact_info": {
@@ -32,34 +33,24 @@
       "addressLocality": "Yokine",
       "addressRegion": "WA",
       "postalCode": "6060"
-    }
-  },
-
-  "nav_button": {
-    "enable": true,
-    "label": "Download Now",
-    "link": "https://themefisher.com/products/andromeda-light-nextjs"
+    },
+    "geo": {
+      "latitude": -31.8932239,
+      "longitude": 115.8444299
+    },
+    "opening_hours": [
+      {
+        "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "09:00",
+        "closes": "18:00"
+      }
+    ],
+    "google_business_profile": "https://www.google.com/maps?cid=13826717102633250263"
   },
 
   "metadata": {
-    "meta_author": "WA Software",
+    "meta_author": "WA Software Development",
     "meta_image": "/images/hero/hero.jpeg",
     "meta_description": "Perth-based software company building custom software, web development, mobile apps and digital marketing solutions for businesses across Western Australia."
-  },
-
-  "call_to_action": {
-    "enable": true,
-    "title": "Get Andromeda Now",
-    "content": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Morbi egestas </br> Werat viverra id et aliquet. vulputate egestas sollicitudin.",
-    "button": {
-      "label": "Download The Theme",
-      "link": "https://themefisher.com/products/andromeda-light-nextjs"
-    }
-  },
-
-  "disqus": {
-    "enable": true,
-    "shortname": "themefisher-template",
-    "settings": {}
   }
 }

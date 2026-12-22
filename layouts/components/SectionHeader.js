@@ -8,18 +8,19 @@ const SectionHeader = ({
   align = "center", // center | left
   className = "",
   titleClass = "",
+  animate = true, // slide in on scroll
 }) => {
   const alignment = align === "left" ? "text-left" : "text-center mx-auto";
 
   return (
-    <div className={`animate mb-10 max-w-3xl ${alignment} ${className}`}>
+    <div className={`${animate ? "animate" : ""} mb-10 max-w-3xl ${alignment} ${className}`}>
 
       {/* TITLE */}
       {title &&
         markdownify(
           title,
           "h2",
-          `${titleClass} mt-2 text-4xl md:text-5xl lg:text-[3.5rem] leading-[1.1] tracking-tight bg-gradient-to-r from-primary via-primary/90 to-secondary bg-clip-text text-transparent pb-2 ${!description && "section-title"}`,
+          `${titleClass} text-[2rem] md:text-[2.5rem] lg:text-5xl leading-[1.1] tracking-tight [text-wrap:balance] bg-gradient-to-r from-primary via-primary/90 to-secondary bg-clip-text text-transparent pb-2 ${!description && "section-title"}`,
         )}
 
       {/* DESCRIPTION */}

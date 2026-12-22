@@ -13,10 +13,10 @@ const About = ({ data }) => {
   return (
     <section>
       <Hero banner={banner} variant="about" />
-      <AboutSection about={about} />
-      <ServiceFeatures services={services} />
-      <PageProcess process={process} />
-      <ClientsSection clients={clients} />
+      <AboutSection tone="white" about={about} />
+      <ServiceFeatures tone="light" services={services} />
+      <PageProcess tone="white" process={process} />
+      <ClientsSection tone="light" clients={clients} />
     </section>
   );
 };

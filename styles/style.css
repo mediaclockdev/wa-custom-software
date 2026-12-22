@@ -1,0 +1,33 @@
+/* Each file below puts its styles in a layer. Order matters, and imports must stay at the top. */
+@import "tailwindcss/base";
+@import "./base.css";
+
+@import "tailwindcss/components";
+@import "./components.css";
+@import "./navigation.css";
+@import "./buttons.css";
+
+@import "tailwindcss/utilities";
+@import "./utilities.css";
+
+@import "swiper/swiper.min.css" layer(swiper);
+@import "swiper/modules/pagination/pagination.min.css" layer(swiper);
+@import "./swiper.css";
+
+.perspective {
+  perspective: 1000px;
+}
+
+button,
+a,
+li {
+  cursor: pointer;
+}
+
+.input {
+  @apply w-full border border-gray-300 px-4 py-3 rounded-lg outline-none transition focus:ring-2 focus:ring-primary/20 focus:border-primary;
+}
+
+.swiper-wrapper {
+  align-items: stretch;
+}

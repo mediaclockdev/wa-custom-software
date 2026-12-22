@@ -60,7 +60,7 @@ const Breadcrumbs = ({ customTitle }) => {
                 <li key={url} className="inline-flex items-center">
                   <MdChevronRight className="text-gray-400 text-lg mx-1 md:mx-1.5 shrink-0" />
                   {isLast ? (
-                    <span className="text-gray-800 font-semibold truncate max-w-[150px] md:max-w-xs cursor-default">
+                    <span className="text-gray-800 font-semibold truncate max-w-[55vw] md:max-w-xs cursor-default">
                       {displayName}
                     </span>
                   ) : (

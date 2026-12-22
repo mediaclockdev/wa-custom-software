@@ -1,6 +1,6 @@
 ---
 # Last real content change (shown in sitemap.xml). Update when you edit this page.
-lastmod: 2026-12-08
+lastmod: 2026-12-21
 title: Perth’s Trusted Web Development Agency
 layout: service
 seo_title: Web Development Perth | Custom Websites | WA Software
@@ -9,6 +9,7 @@ description: WA Software provides web development in Perth, building custom webs
 banner:
   title: "Website Design and </br> Development in Perth"
   image: /images/service/web-development/hero.jpg
+  image_alt: Two developers working at a desk with code on a monitor, laptop and tablet
   link:
     label: Talk to Our Experts
     href: /contact
@@ -22,7 +23,7 @@ brands:
 
 intro:
   title: Perth’s Trusted Web Development Agency
-  description: The team at WA Development Company, we're not just an agency for web development we are designers, engineers and digital problem solvers dedicated to creating powerful web-based experiences for businesses in Perth as well as Western Australia. Our strategy is built on collaboration, innovation and technological excellence. We design and build contemporary, flexible, and scalable websites and web-based applications that are tailored to your individual needs and built to expand with your company's growth.<br> </br>In everything from custom-designed web design to large scale platforms we are focused on providing digital solutions that are flawless now and will continue to add value for years to come. When you partner with us, you'll be working with a Perth-based team dedicated to your success over the long term.
+  description: At WA Software Development, we're not just an agency for web development we are designers, engineers and digital problem solvers dedicated to creating powerful web-based experiences for businesses in Perth as well as Western Australia. Our strategy is built on collaboration, innovation and technological excellence. We design and build contemporary, flexible, and scalable websites and web-based applications that are tailored to your individual needs and built to expand with your company's growth.<br> </br>In everything from custom-designed web design to large scale platforms we are focused on providing digital solutions that are flawless now and will continue to add value for years to come. When you partner with us, you'll be working with a Perth-based team dedicated to your success over the long term.
 
 subIntro:
   title: Driving Digital Success Through Custom Web Development
@@ -63,7 +64,7 @@ services:
       url: /images/service/web-development/responsive.png
 
 why:
-  title: Why Choose WA Development Company
+  title: Why Choose WA Software Development
   list:
     - title: Perth-Based Expertise
       content: Our local team understands the unique needs of Western Australian businesses, enabling us to deliver solutions that support growth in both local and national markets.
@@ -145,6 +146,13 @@ testimonial:
       profession: CTO
       avatar: /images/user-img/02.jpg
       content: Scalable system delivered on time and budget.
+
+related:
+  title: Related Services
+  list:
+    - /web-design
+    - /custom-software-development
+    - /digital-marketing
 
 faq:
   title: Web Development FAQs

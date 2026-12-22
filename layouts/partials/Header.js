@@ -4,6 +4,7 @@ import Logo from "@components/Logo";
 import config from "@config/config.json";
 import menu from "@config/menu.json";
 import ButtonLink from "@layouts/components/ui/ButtonLink";
+import { telHref } from "@lib/utils/phone";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import React, { useEffect, useRef, useState } from "react";
@@ -143,12 +144,12 @@ const Header = () => {
           </ul>
 
           <div className="hidden xl:flex items-center gap-3 order-2 ml-6">
-            <ButtonLink href={`tel:${config.contact_info.phone.replace(/\\s+/g, "")}`} title="Let's Talk" animate={animate} icon={IoIosCall} />
+            <ButtonLink href={telHref(config.contact_info.phone)} title="Let's Talk" animate={animate} icon={IoIosCall} />
           </div>
 
           <div className="xl:hidden ml-auto flex items-center gap-2 md:gap-3 flex-shrink-0">
             <a
-              href={`tel:${config.contact_info.phone.replace(/\s+/g, "")}`}
+              href={telHref(config.contact_info.phone)}
               className="flex items-center justify-center h-10 w-10 md:h-11 md:w-11 bg-secondary text-white rounded-xl shadow-sm transition-transform active:scale-95"
               aria-label="Call Us"
             >

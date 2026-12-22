@@ -3,6 +3,7 @@
 import Social from "@components/Social";
 import config from "@config/config.json";
 import Logo from "@layouts/components/Logo";
+import { telHref } from "@lib/utils/phone";
 import { markdownify } from "@lib/utils/textConverter";
 import Link from "next/link";
 import { motion } from "framer-motion";
@@ -27,7 +28,7 @@ const fadeUp = {
 
 const Footer = () => {
   const { copyright, footer_content } = config.params;
-  const { email, phone, location } = config.contact_info;
+  const { email, phone, location, google_business_profile } = config.contact_info;
   const { quick_links } = menu.footer;
 
   const servicesData = menu.main.find((item) => item.name === "Services");
@@ -48,8 +49,6 @@ const Footer = () => {
         (a, b) =>
           featuredServices.indexOf(a.url) - featuredServices.indexOf(b.url),
       ) || [];
-
-  console.log("services ", services);
 
   return (
     <footer className="container relative bg-gradient-to-b bg-white">
@@ -150,7 +149,7 @@ const Footer = () => {
                   <FaMapMarkerAlt size={18} />
                 </div>
                 <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location.replace(/<[^>]*>/g, ""))}`}
+                  href={google_business_profile}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="group relative inline-block leading-relaxed text-gray-800 hover:text-primary transition-colors duration-300"
@@ -166,7 +165,7 @@ const Footer = () => {
                     <FaPhoneAlt size={18} />
                   </div>
                   <Link
-                    href={`tel:${phone.replace(/\\s+/g, "")}`}
+                    href={telHref(phone)}
                     className="group relative inline-block hover:text-primary text-gray-800 transition duration-300"
                   >
                     {phone}
@@ -182,7 +181,7 @@ const Footer = () => {
                   </div>
                   <Link
                     href={`mailto:${email}`}
-                    className="group relative inline-block hover:text-primary text-gray-800 transition duration-300"
+                    className="group relative inline-block min-w-0 [overflow-wrap:anywhere] hover:text-primary text-gray-800 transition duration-300"
                   >
                     {email}
                   </Link>

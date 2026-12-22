@@ -1,6 +1,6 @@
 ---
 # Last real content change (shown in sitemap.xml). Update when you edit this page.
-lastmod: 2026-06-03
+lastmod: 2026-12-21
 title: Expert Android App Developers in Perth
 layout: service
 meta_title: Android App Developers Perth | Custom Apps | WA Software
@@ -9,6 +9,7 @@ description: Perth Android app developers building fast, secure custom apps for 
 banner:
   title: "Android App Development </br> in Perth"
   image: /images/service/android-development/hero1.jpg
+  image_alt: Two men reviewing charts together on a tablet
   link:
     label: Start Your Project
     href: /contact
@@ -24,7 +25,7 @@ brands:
 intro:
   title: Expert Android App Developers in Perth, Australia
   description: |
-    In WA Development Company, we are experts in developing quality, user-focused Android applications that aid businesses to expand, innovate, and remain relevant in a constantly changing digital world. With Android running the majority of smartphones around the world, Perth businesses are increasingly using customized Android applications to broaden their reach, improve customer engagement, and improve processes.<br> </br>Our team of Perth based Android developers bring an extensive technical background, the latest Android development techniques and a dedication to quality to each project. If you're a start-up developing your first app or an established company looking for an scalable Android options, we create solutions that match your goals and make a an impact on your business.
+    At WA Software Development, we are experts in developing quality, user-focused Android applications that aid businesses to expand, innovate, and remain relevant in a constantly changing digital world. With Android running the majority of smartphones around the world, Perth businesses are increasingly using customized Android applications to broaden their reach, improve customer engagement, and improve processes.<br> </br>Our team of Perth based Android developers bring an extensive technical background, the latest Android development techniques and a dedication to quality to each project. If you're a start-up developing your first app or an established company looking for an scalable Android options, we create solutions that match your goals and make a an impact on your business.
 
 services:
   title: Android App Development Services in Perth
@@ -136,6 +137,13 @@ technologies:
       items:
         - Figma
         - Sketch
+
+related:
+  title: Related Services
+  list:
+    - /ios-app-development
+    - /mobile-app-development
+    - /custom-software-development
 
 faq:
   title: Android App Development FAQs

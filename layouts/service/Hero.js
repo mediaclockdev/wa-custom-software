@@ -1,21 +1,20 @@
 "use client";
 
 import { motion } from "framer-motion";
-import Image from "next/image";
 import ButtonLink from "@layouts/components/ui/ButtonLink";
 import { AnimatedText } from "./AnimatedText";
+import HeroImage from "./HeroImage";
 import { IoIosCall } from "react-icons/io";
+import Link from "next/link";
 
-/**
- * Shared Hero for Homepage and About page.
- *
- * @param {"home"|"about"} variant
- *   • home  → text left + image right with gradient accent frame, CTA, grid bg
- *   • about → image left + text right (reversed), no CTA, clean bg
- */
+// Alt text fallback: heading without tags or double spaces
+const plainTitle = (title = "") =>
+  title.replace(/<[^>]*>?/gm, " ").replace(/\s+/g, " ").trim();
+
+// Shared hero for the homepage and About page: same background, layout and photo frame.
+// The variant changes the badge, and About keeps its short title on one line.
 export default function Hero({ banner, variant = "home" }) {
   const isHome = variant === "home";
-  const isAbout = variant === "about";
 
   const parts = banner?.title?.split(/<\/?br\s*\/?>/i) || [
     "High-Performance",
@@ -42,9 +41,7 @@ export default function Hero({ banner, variant = "home" }) {
   /* ── Shared text block ── */
   const textBlock = (
     <motion.div
-      className={`flex flex-col items-center text-center lg:items-start lg:text-left gap-6 ${
-        isHome ? "mt-3" : "mt-2 lg:pl-4"
-      }`}
+      className="flex flex-col items-center gap-4 text-center lg:items-start lg:gap-5 lg:text-left"
       variants={containerVariants}
       initial="hidden"
       animate="visible"
@@ -52,37 +49,36 @@ export default function Hero({ banner, variant = "home" }) {
       {/* Pill Badge */}
       <motion.div
         variants={itemVariants}
-        className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-gray-200 shadow-sm"
+        className="inline-flex max-w-full items-center gap-2 px-3 py-2 md:px-4 rounded-full bg-white border border-gray-200 shadow-sm"
       >
         <span
           className={`w-2.5 h-2.5 rounded-full animate-[pulse_2s_cubic-bezier(0.4,0,0.6,1)_infinite] ${
             isHome ? "bg-green-500" : "bg-primary"
           }`}
         />
-        <span className="text-sm font-semibold tracking-wide text-gray-700">
-          {isHome ? "Next-Gen Software Agency" : "Our Company"}
+        <span className="whitespace-nowrap text-xs font-semibold tracking-wide text-gray-700 md:text-sm">
+          {isHome ? "Software Development for WA Businesses" : "Our Company"}
         </span>
       </motion.div>
 
       {/* Title */}
       <motion.h1
-        className={`font-extrabold text-gray-900 leading-[1.1] tracking-tight max-w-3xl ${
-          isHome
-            ? "text-[44px] sm:text-5xl md:text-6xl lg:text-[4.25rem]"
-            : "text-5xl md:text-6xl lg:text-[4.25rem]"
-        }`}
+        className="max-w-3xl text-[41px] font-bold leading-[1.1] tracking-tight text-gray-900 [text-wrap:balance] md:text-6xl lg:text-[3.1rem] xl:text-[3.75rem] min-[1380px]:text-[4rem]"
       >
         {parts.map((part, i) => {
           const isLast = i === parts.length - 1;
           return (
-            <span key={i} className="block">
-              {isLast ? (
-                <span className="bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent">
-                  <AnimatedText text={part} delay={i * 0.4} />
-                </span>
-              ) : (
-                <AnimatedText text={part} delay={i * 0.4} />
-              )}
+            <span key={i} className={isHome ? "block" : "inline"}>
+              <AnimatedText
+                text={part}
+                delay={i * 0.15}
+                className={
+                  isLast
+                    ? "bg-gradient-to-r from-primary to-secondary bg-clip-text text-transparent"
+                    : ""
+                }
+              />
+              {!isHome && " "}
             </span>
           );
         })}
@@ -91,155 +87,61 @@ export default function Hero({ banner, variant = "home" }) {
       {/* Description */}
       <motion.p
         variants={itemVariants}
-        className="text-lg md:text-xl text-muted max-w-lg lg:leading-relaxed"
+        className="text-lg max-w-xl leading-relaxed"
       >
         {banner?.description ||
           "High-performance web development, scalable solutions, and stunning UI/UX to help your brand stand out in the digital world."}
       </motion.p>
 
-      {/* CTA Button — Home only */}
-      {isHome && (
-        <motion.div variants={itemVariants}>
+      {banner?.link && (
+        <motion.div
+          variants={itemVariants}
+          className="mt-1 flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:justify-center lg:justify-start"
+        >
           <ButtonLink
-            animate={true}
-            href={banner?.link?.href || "/contact"}
-            title={banner?.link?.label || "Start a Project"}
+            className="w-full whitespace-nowrap !px-5 sm:w-auto"
+            href={banner.link.href}
+            title={banner.link.label}
             icon={IoIosCall}
           />
+          {banner.link_secondary && (
+            <Link
+              href={banner.link_secondary.href}
+              className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-full border border-primary/30 bg-white px-5 min-h-11 py-1 text-lg font-medium text-primary transition duration-300 hover:border-primary hover:shadow-md sm:w-auto"
+            >
+              {banner.link_secondary.label}
+            </Link>
+          )}
         </motion.div>
       )}
     </motion.div>
   );
 
   return (
-    <section
-      className={`relative flex items-center overflow-hidden py-6 !pt-0 ${
-        isHome
-          ? "min-h-[60dvh] bg-slate-50"
-          : "min-h-[50dvh] bg-gradient-to-br from-white via-slate-50 to-white"
-      }`}
-    >
-      {/* ── Background (Home: grid, About: clean) ── */}
-      {isHome && (
-        <>
-          <div
-            className="absolute inset-0 z-0 opacity-[0.03] pointer-events-none"
-            style={{
-              backgroundImage:
-                "linear-gradient(#000 1px, transparent 1px), linear-gradient(90deg, #000 1px, transparent 1px)",
-              backgroundSize: "40px 40px",
-            }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-tr from-slate-50 via-transparent to-slate-100 z-0 pointer-events-none" />
-        </>
-      )}
-
-      {/* ── Ambient glows ── */}
+    <section className="relative isolate pb-6 pt-6 lg:pb-8 lg:pt-8">
+      {/* Background reaches up behind the header, so both read as one block */}
       <div
-        className={`absolute top-1/4 -left-20 w-[400px] h-[400px] rounded-full blur-[120px] z-0 pointer-events-none ${
-          isHome ? "bg-primary/10" : "bg-primary/5"
-        }`}
-      />
-      <div
-        className={`absolute bottom-10 rounded-full blur-[140px] z-0 pointer-events-none ${
-          isHome
-            ? "right-10 lg:right-1/4 w-[500px] h-[500px] bg-blue-300/20"
-            : "left-10 lg:left-1/4 w-[400px] h-[400px] bg-secondary/10"
-        }`}
-      />
-
-      <div
-        className={`container relative z-10 mx-auto px-4 grid lg:grid-cols-2 gap-4 lg:gap-8 place-items-center`}
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 -top-32 bottom-0 -z-10 overflow-hidden bg-theme-light"
       >
-        {isHome ? (
-          <>
-            {/* ═══ HOME: Text LEFT → Image RIGHT ═══ */}
-            {textBlock}
-            <HomeImage banner={banner} />
-          </>
+        <div className="absolute inset-0 bg-[linear-gradient(theme(colors.primary/5%)_1px,transparent_1px),linear-gradient(90deg,theme(colors.primary/5%)_1px,transparent_1px)] bg-[size:40px_40px]" />
+        <div className="absolute -left-20 top-1/4 h-[400px] w-[400px] rounded-full bg-primary/10 blur-[120px]" />
+        <div className="absolute -right-20 bottom-0 h-[400px] w-[400px] rounded-full bg-secondary/10 blur-[120px]" />
+      </div>
+
+      <div className="container grid grid-cols-1 items-center gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
+        {textBlock}
+        {banner?.image ? (
+          <HeroImage
+            src={banner.image}
+            alt={banner.image_alt || plainTitle(banner.title) || "WA Software Development"}
+            labels={banner.image_labels}
+          />
         ) : (
-          <>
-            {/* ═══ ABOUT: Image LEFT → Text RIGHT ═══ */}
-            {textBlock}
-            <AboutImage banner={banner} />
-          </>
+          <NoImage />
         )}
       </div>
     </section>
-  );
-}
-
-/* ─────────────────────────────────────────────
-   HOME IMAGE — Landscape with gradient accent frame
-   ───────────────────────────────────────────── */
-function HomeImage({ banner }) {
-  if (!banner?.image) return <NoImage />;
-
-  return (
-    <motion.div
-      initial={{ x: 40, scale: 0.95 }}
-      animate={{ opacity: 1, x: 0, scale: 1 }}
-      transition={{ duration: 1.2, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-      className="flex lg:mt-0 relative w-full justify-center items-center"
-    >
-      <div className="relative w-full aspect-[4/3] xl:aspect-[16/11] group z-10">
-        {/* Gradient accent rectangle — offset behind the image */}
-        <div className="absolute -bottom-3 -right-3 w-full h-full rounded-[2rem] bg-gradient-to-br from-primary/20 via-secondary/15 to-primary/10 z-0" />
-
-        {/* Image */}
-        <div
-          className="relative w-full h-full rounded-[2rem] overflow-hidden bg-slate-100 shadow-[0_30px_60px_-15px_rgba(0,0,0,0.15)] hero-float z-10"
-          style={{ willChange: "transform" }}
-        >
-          <Image
-            src={banner.image}
-            alt={
-              banner.title
-                ? banner.title.replace(/<[^>]*>?/gm, "")
-                : "Hero Illustration"
-            }
-            fill
-            className="object-cover transition-transform duration-1000 group-hover:scale-105"
-            sizes="(max-width: 1024px) 100vw, 600px"
-            priority
-          />
-          <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/35 via-black/10 to-transparent pointer-events-none" />
-        </div>
-      </div>
-    </motion.div>
-  );
-}
-
-/* ─────────────────────────────────────────────
-   ABOUT IMAGE — Taller, left-side, accent border-left
-   ───────────────────────────────────────────── */
-function AboutImage({ banner }) {
-  if (!banner?.image) return <NoImage />;
-
-  return (
-    <motion.div
-      initial={{ x: -40, scale: 0.95 }}
-      animate={{ opacity: 1, x: 0, scale: 1 }}
-      transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-      className="flex lg:mt-0 relative w-full justify-center items-center"
-    >
-      <div className="relative w-full group z-10 flex gap-4 items-stretch">
-        {/* Image — taller aspect for about */}
-        <div className="relative w-full aspect-[3/2] xl:aspect-[4/3] rounded-2xl overflow-hidden bg-slate-100 shadow-[0_20px_50px_-15px_rgba(0,0,0,0.12)]">
-          <Image
-            src={banner.image}
-            alt={
-              banner.title ? banner.title.replace(/<[^>]*>?/gm, "") : "About Us"
-            }
-            fill
-            className="object-cover transition-transform duration-1000 group-hover:scale-[1.03]"
-            sizes="(max-width: 1024px) 100vw, 600px"
-            priority
-          />
-          <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-black/25 to-transparent pointer-events-none" />
-        </div>
-      </div>
-    </motion.div>
   );
 }
 

@@ -1,6 +1,6 @@
 ---
 # Last real content change (shown in sitemap.xml). Update when you edit this page.
-lastmod: 2026-12-08
+lastmod: 2026-12-21
 title: Custom Software Development in Perth
 layout: service
 seo_title: Custom Software Development Perth | WA Software
@@ -9,6 +9,7 @@ description: Custom software development for Perth businesses. Scalable business
 banner:
   title: "Custom Software </br> Development in Perth"
   image: /images/service/custom-development/hero.jpg
+  image_alt: Woman at a desk studying software interface designs on a large monitor
   link:
     label: Talk to Our Experts
     href: /contact
@@ -22,7 +23,7 @@ brands:
 
 intro:
   title: We Build High-Performance Custom Software
-  description: We are WA Development Company, we are a specialist in the delivery of customized software that is high-performance and meets the ever-changing demands of Perth companies. No matter if you're a new business looking to bring your idea to life, a well-established company that is looking to improve internal processes or a business that is modernising an outdated system, our team develops reliable, secure, reliable, and effective software solutions that are designed to facilitate the long-term growth of your business.</br> </br> With a local team that is dedicated and a dedication to quality, we will work together with clients from conception to finalization, making sure that your customized software will yield measurable results and a high Return on Investment. Our method combines technical knowledge as well as collaborative processes. An in-depth knowledge of Western Australia's business environment.
+  description: WA Software Development is a specialist in the delivery of customized software that is high-performance and meets the ever-changing demands of Perth companies. No matter if you're a new business looking to bring your idea to life, a well-established company that is looking to improve internal processes or a business that is modernising an outdated system, our team develops reliable, secure, reliable, and effective software solutions that are designed to facilitate the long-term growth of your business.</br> </br> With a local team that is dedicated and a dedication to quality, we will work together with clients from conception to finalization, making sure that your customized software will yield measurable results and a high Return on Investment. Our method combines technical knowledge as well as collaborative processes. An in-depth knowledge of Western Australia's business environment.
 
 services:
   title: Our Custom Software Development Services
@@ -94,7 +95,7 @@ why:
 
 process:
   title: Our Custom Software Development Process
-  description: At WA Development Company, we prioritise strong client relationships and a smooth project experience from start to finish
+  description: At WA Software Development, we prioritise strong client relationships and a smooth project experience from start to finish
   steps:
     - title: Discovery Phase
       content: We engage in detailed consultations to understand your objectives, pain points, and project expectations. Your insights guide our strategy and ensure the solution we build aligns perfectly with your business.
@@ -178,6 +179,13 @@ testimonial:
       profession: CTO
       avatar: /images/user-img/02.jpg
       content: Scalable system delivered on time and budget.
+
+related:
+  title: Related Services
+  list:
+    - /web-development
+    - /mobile-app-development
+    - /web-design
 
 faq:
   title: Custom Software Development FAQs

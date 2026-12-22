@@ -1,6 +1,5 @@
 import Pagination from "@components/Pagination";
 import config from "@config/config.json";
-import Cta from "@layouts/components/Cta";
 import GSAPWrapper from "@layouts/components/GSAPWrapper";
 import { getListPage, getSinglePage } from "@lib/contentParser";
 import Post from "@partials/Post";

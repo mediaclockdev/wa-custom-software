@@ -1,13 +1,17 @@
 import GSAPWrapper from "@layouts/components/GSAPWrapper";
 import ServicePanel from "@layouts/components/ServicePanel";
+import DiscoverySession from "@layouts/partials/DiscoverySession";
+import EnquiryForm from "@layouts/partials/EnquiryForm";
 import Expertise from "@layouts/partials/Expertise";
 import Faq from "@layouts/partials/Faq";
 import Features from "@layouts/partials/Features";
 import PageProcess from "@layouts/partials/PageProcess";
+import Platforms from "@layouts/partials/Platforms";
+import TrustedBy from "@layouts/partials/TrustedBy";
 import Hero from "@layouts/service/Hero";
 import { getListPage } from "@lib/contentParser";
 import JsonLd from "@layouts/components/JsonLd";
-import { faqSchema, graph, webPageSchema } from "@lib/utils/schema";
+import { graph, webPageSchema } from "@lib/utils/schema";
 import { buildMetadata } from "@lib/utils/seo";
 
 export async function generateMetadata() {
@@ -23,7 +27,8 @@ export async function generateMetadata() {
 const Home = async () => {
   const homepage = await getListPage("content/_index.md");
   const { frontmatter } = homepage;
-  const { banner, services, features, process, expertise, faq } = frontmatter;
+  const { banner, trusted_by, services, features, process, expertise, faq, discovery, platforms, enquiry } =
+    frontmatter;
 
   return (
     <GSAPWrapper>
@@ -35,15 +40,17 @@ const Home = async () => {
             description: frontmatter.meta_description,
             image: banner?.image,
           }),
-          faqSchema("/", faq),
         )}
       />
       <Hero banner={banner} />
-      <Features features={features} />
-      <ServicePanel services={services} />
-      <PageProcess process={process} />
-      <Expertise expertise={expertise} />
-      <Faq faq={faq} />
+      <TrustedBy tone="white" trustedBy={trusted_by} />
+      <Features tone="light" features={features} />
+      <ServicePanel tone="light" services={services} />
+      <PageProcess tone="white" process={process} />
+      <DiscoverySession discovery={discovery} />
+      <Expertise tone="white" expertise={expertise} />
+      <Platforms tone="light" platforms={platforms} />
+      <EnquiryForm tone="white" enquiry={enquiry} />
     </GSAPWrapper>
   );
 };

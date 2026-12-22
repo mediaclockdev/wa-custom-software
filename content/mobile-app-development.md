@@ -1,6 +1,6 @@
 ---
 # Last real content change (shown in sitemap.xml). Update when you edit this page.
-lastmod: 2026-05-28
+lastmod: 2026-12-21
 title: Mobile App Development Company in Perth
 layout: service
 meta_title: Mobile App Development Perth | iOS & Android | WA Software
@@ -9,6 +9,7 @@ description: Custom mobile app development in Perth for iOS and Android. We plan
 banner:
   title: "Mobile App </br> Development in Perth"
   image: /images/service/mobile-app-development/hero1.jpg
+  image_alt: Designer working on wireframe layouts on a desktop monitor and laptop
   link:
     label: Talk to Our Experts
     href: /contact
@@ -23,11 +24,11 @@ brands:
 
 intro:
   title: Perth-Based Mobile App Development Experts
-  description: With over 12+ of professional experience, WA Development Company has earned a reputable reputation in Perth as a renowned provider of mobile and digital solutions. The region is well-known for its flourishing mining industry and growing tech ecosystem and rapidly growing startup culture. We have assisted numerous companies to transform their digital strategies by using top-quality mobile apps.</br> </br>Our team of developers is specialized in creating apps for businesses across various industries, such as mining logistics, healthcare and retail, real estate along with professional and other services. With a portfolio that includes thousands of mobile applications We're committed to delivering quality, generating value and ensuring long-term customer satisfaction.<br> </br>In East Perth, West Perth, Northbridge, and Leederville the local tech landscape is constantly evolving, home to the most innovative mobile developers as well as innovative digital agencies. In this highly competitive marketplace, WA Development Company is distinguished by our customer-centric approach, our advanced technological capabilities, and dedication to creating world-class mobile apps for companies of all sizes.
+  description: WA Software Development designs and builds mobile apps and digital solutions for businesses in Perth. The region is well-known for its flourishing mining industry and growing tech ecosystem and rapidly growing startup culture. We have assisted numerous companies to transform their digital strategies by using top-quality mobile apps.</br> </br>Our team of developers is specialized in creating apps for businesses across various industries, such as mining logistics, healthcare and retail, real estate along with professional and other services. We're committed to delivering quality, generating value and ensuring long-term customer satisfaction.<br> </br>In East Perth, West Perth, Northbridge, and Leederville the local tech landscape is constantly evolving, home to the most innovative mobile developers as well as innovative digital agencies. In this highly competitive marketplace, WA Software Development is distinguished by our customer-centric approach, our advanced technological capabilities, and dedication to creating world-class mobile apps for companies of all sizes.
 
 services:
   title: Best Mobile App Development Services
-  description: We are WA Development Company, we go beyond building applications. We help businesses speed up in their journey to digital. If you require an original iOS application or an Android solution or a cross-platform application our team of experts blends technological expertise with imaginative conceptual thinking in order to help bring your vision to reality.
+  description: At WA Software Development, we go beyond building applications. We help businesses speed up in their journey to digital. If you require an original iOS application or an Android solution or a cross-platform application our team of experts blends technological expertise with imaginative conceptual thinking in order to help bring your vision to reality.
 
   list:
     - icon: smartphone
@@ -140,6 +141,13 @@ technologies:
       items:
         - Figma
         - Sketch
+
+related:
+  title: Related Services
+  list:
+    - /ios-app-development
+    - /android-app-development
+    - /custom-software-development
 
 faq:
   title: Mobile App Development FAQs

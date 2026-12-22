@@ -52,13 +52,6 @@ const PostSingle = ({ frontmatter, content, recentPosts }) => {
                   <MDXContent content={content} />
                 </div>
               </div>
-              {/* {disqus.enable && (
-                <div className="fade row justify-center ">
-                  <div className="lg:col-8">
-                    <DisqussEmbed />
-                  </div>
-                </div>
-              )} */}
             </div>
           </article>
 

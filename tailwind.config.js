@@ -39,6 +39,7 @@ module.exports = {
         border: theme.colors.default.theme_color.border,
         "border-secondary": theme.colors.default.theme_color.border_secondary,
         "theme-light": theme.colors.default.theme_color.theme_light,
+        navy: theme.colors.default.theme_color.navy,
         "theme-dark": theme.colors.default.theme_color.theme_dark,
       },
       fontSize: {
@@ -65,9 +66,35 @@ module.exports = {
           "80%": { transform: "rotate(2deg) translate(1px, -1px)" },
           "100%": { transform: "rotate(0deg) translate(0, 0)" },
         },
+        marquee: {
+          to: { transform: "translateX(-100%)" },
+        },
+        float: {
+          "0%, 100%": { transform: "translateY(-5px)" },
+          "50%": { transform: "translateY(5px)" },
+        },
+        popIn: {
+          "0%": { transform: "scale(0)" },
+          "70%": { transform: "scale(1.06)" },
+          "100%": { transform: "scale(1)" },
+        },
+        slowZoom: {
+          from: { transform: "scale(1)" },
+          to: { transform: "scale(1.08)" },
+        },
+        codeLine: {
+          "0%": { transform: "scaleX(0)" },
+          "12%, 88%": { transform: "scaleX(1)", opacity: "1" },
+          "96%, 100%": { transform: "scaleX(1)", opacity: "0" },
+        },
       },
       animation: {
         "cta-attention": "ctaAttention 1s ease-in-out",
+        float: "float 5s ease-in-out infinite",
+        "pop-in": "popIn 0.6s ease-out both",
+        "slow-zoom": "slowZoom 14s ease-in-out infinite alternate",
+        "code-line": "codeLine 7s ease-out infinite both",
+        marquee: "marquee var(--marquee-time, 28s) linear infinite",
       },
     },
   },

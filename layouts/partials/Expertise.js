@@ -1,10 +1,11 @@
 "use client";
 
+import Section from "@layouts/components/Section";
 import SectionHeader from "@layouts/components/SectionHeader";
 import { motion } from "framer-motion";
 import Link from "next/link";
 
-const Expertise = ({ expertise }) => {
+const Expertise = ({ expertise, tone }) => {
   const containerVariants = {
     hidden: {},
     show: {
@@ -29,48 +30,44 @@ const Expertise = ({ expertise }) => {
   };
 
   return (
-    <section className="section min-h-[30dvh] flex items-center">
-      <div className="container text-center">
-        <SectionHeader
-          title={expertise.title}
-          description={expertise.description}
-        />
+    <Section tone={tone} className="text-center">
+      <SectionHeader
+        title={expertise.title}
+        description={expertise.description}
+      />
 
-        {/* Expertise Tags */}
-        <motion.div
-          variants={containerVariants}
-          initial="hidden"
-          whileInView={"show"}
-          viewport={{ once: true }}
-          className="flex flex-wrap justify-center gap-4 max-w-4xl mx-auto"
-        >
-          {expertise.list.map((item, index) => (
-            <motion.div
-              key={index}
-              variants={itemVariants}
-              whileHover={{
-                y: -6,
-                scale: 1.05,
-              }}
-              transition={{
-                type: "spring",
-                stiffness: 250,
-                damping: 18,
-              }}
+      {/* Expertise Tags */}
+      <motion.div
+        variants={containerVariants}
+        initial="hidden"
+        whileInView={"show"}
+        viewport={{ once: true }}
+        className="flex flex-wrap justify-center gap-3 max-w-4xl mx-auto"
+      >
+        {expertise.list.map((item, index) => (
+          <motion.div
+            key={index}
+            variants={itemVariants}
+            whileHover={{
+              y: -6,
+              scale: 1.05,
+            }}
+            transition={{
+              type: "spring",
+              stiffness: 250,
+              damping: 18,
+            }}
+          >
+            <Link
+              href={item.link}
+              className="px-6 py-2 rounded-full text-md font-medium bg-white text-primary border border-gray-200 shadow-sm hover:shadow-lg hover:border-secondary/50 transition-colors duration-300 cursor-pointer inline-block"
             >
-              <Link
-                href={item.link}
-                className="px-6 py-3 rounded-full text-md md:text-lg font-medium 
-              bg-white text-primary border border-gray-200 shadow-sm
-                hover:shadow-lg hover:border-secondary/50 transition-colors duration-300 cursor-pointer inline-block"
-              >
-                {item.title}
-              </Link>
-            </motion.div>
-          ))}
-        </motion.div>
-      </div>
-    </section>
+              {item.title}
+            </Link>
+          </motion.div>
+        ))}
+      </motion.div>
+    </Section>
   );
 };
 

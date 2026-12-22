@@ -1,6 +1,6 @@
 ---
 # Last real content change (shown in sitemap.xml). Update when you edit this page.
-lastmod: 2026-05-29
+lastmod: 2026-12-21
 title: Professional Web Design in Perth
 layout: service
 meta_title: Professional Web Design in Perth
@@ -9,6 +9,7 @@ description: Conversion-focused web design services in Perth built for performan
 banner:
   title: "Web Design </br> in Perth"
   image: /images/service/web-design/hero.png
+  image_alt: Hands sketching a web design plan with icons for tools, ideas and creativity
   link:
     label: Start Your Project
     href: /contact
@@ -74,6 +75,13 @@ process:
       content: We create wireframes, visual concepts, and custom layouts, then begin development.
     - title: Testing & Launch
       content: We refine performance, test usability, secure your site, and launch with confidence.
+
+related:
+  title: Related Services
+  list:
+    - /web-development
+    - /digital-marketing
+    - /custom-software-development
 
 faq:
   title: Web Design FAQs
