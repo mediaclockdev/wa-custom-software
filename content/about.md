@@ -28,27 +28,32 @@ intro:
 #about
 about:
   title: Professional Software Solutions in Western Australia
-  description: WA Software Development is led by Kiran Kumar Patel, delivering professional digital solutions including web application development, mobile application development, business automation and digital marketing services.
-  content: With hands-on industry experience, we support small and large businesses seeking reliable, secure and scalable software solutions tailored to their operational requirements.
+  # A blank line starts a new paragraph
+  description: |
+    WA Software Development is led by Kiran Kumar Patel, delivering practical technology solutions to businesses across Perth and Western Australia.
+
+    Our team works across custom software development, web applications, mobile app development and business automation. We focus on understanding each business's requirements and building reliable, secure and scalable solutions that support everyday operations.
+
+    Whether you need a new digital solution or want to improve existing business processes, we work with you to find the right technology approach for your needs.
 
 #services
 services:
   title: Our Digital & Software Services
   list:
-    - title: Software & Web Development
-      content: We help businesses build and expand their online presence by developing custom websites and web-based apps that are designed to meet business objectives.
+    - title: Custom Software & Web Development
+      content: We build custom software, web applications and business platforms designed around your requirements, helping streamline operations and support business growth.
       url: /images/about/software.png
 
     - title: Mobile Application Development
-      content: We create mobile apps which support efficiency, automation and growth of businesses. We focus on usability in real-world situations.
+      content: We develop user-friendly mobile applications for iOS and Android, helping businesses deliver better digital experiences and connect with their customers.
       url: /images/about/mobile.jpg
 
     - title: Business Automation
-      content: We support companies that depend on manual processes through the provision of customized software and automation solutions that help increase efficiency and productivity.
+      content: We help businesses automate repetitive tasks, streamline workflows and connect their systems to improve operational efficiency and reduce manual work.
       url: /images/about/business.png
 
-    - title: Digital Marketing Services
-      content: Our digital marketing services can help companies increase their exposure and connect with their desired customers all across Western Australia.
+    - title: Digital Marketing
+      content: We help businesses get found online and attract more enquiries through SEO, Google and Meta ads, social media marketing and content marketing.
       url: /images/about/digital.jpg
 
 #process
@@ -62,18 +67,25 @@ process:
       content: We create user-friendly interfaces focusing on user experience and functionality to help turn visitors into customers.
 
     - title: Build and Test
-      content: While developing testing, solutions are put through a secure environment to discover problems and rectify them prior to launch.
+      content: During development and testing, we check your solution in a secure environment to find and fix problems before launch.
 
-    - title: Launch and Track
-      content: Once testing is complete, the solution goes live and becomes accessible to users.
+    - title: Launch and Support
+      content: Once testing is complete, your solution goes live and we continue to provide support to keep it running smoothly.
 
 #clients
 clients:
   title: Supporting Businesses Across Western Australia
   href: "tel:+61480080232"
   list:
-    - Small businesses looking to build an online presence
-    - Businesses seeking custom software and automation
-    - Companies requiring reliable software solutions
-    - Organisations across Perth and Western Australia
+    - title: Small Businesses
+      content: Businesses looking to establish or improve their digital presence and streamline everyday operations.
+
+    - title: Growing Businesses
+      content: Businesses that need custom software, mobile applications or web solutions to support their growth.
+
+    - title: Established Organisations
+      content: Organisations looking to automate workflows, integrate systems and improve operational efficiency.
+
+    - title: Businesses Across Western Australia
+      content: Working with businesses in Perth and across regional Western Australia.
 ---

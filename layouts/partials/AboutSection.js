@@ -1,7 +1,6 @@
 "use client";
 
 import ButtonLink from "@layouts/components/ui/ButtonLink";
-import { markdownify } from "@lib/utils/textConverter";
 import { FaAngleRight } from "react-icons/fa6";
 import { usePathname } from "next/navigation";
 import Section from "@layouts/components/Section";
@@ -9,10 +8,10 @@ import SectionHeader from "@layouts/components/SectionHeader";
 
 // Facts only: no figures (years, projects, clients) unless they can be backed up.
 const highlights = [
-  { title: "Perth Based", text: "Local team in Yokine, WA" },
-  { title: "Custom Built", text: "Software made around your needs" },
-  { title: "Clear Process", text: "From planning through to launch" },
-  { title: "Ongoing Support", text: "Help after your project goes live" },
+  { title: "Perth Based", text: "A local team supporting businesses across Perth and Western Australia." },
+  { title: "Custom Built", text: "Technology solutions designed around your business requirements." },
+  { title: "Clear Process", text: "A structured approach from initial planning through to delivery." },
+  { title: "Ongoing Support", text: "Continued assistance to help keep your solution running effectively." },
 ];
 
 function highlightFounder(text) {
@@ -43,11 +42,14 @@ export default function AboutSection({ about, tone }) {
             title={about.title}
           />
 
-          <p className="animate lg:mt-4 text-xl">
-            {highlightFounder(about.description)}
-          </p>
-
-          {markdownify(about.content, "p", "animate mt-2 lg:mt-4 text-lg")}
+          <div className="animate space-y-3 text-lg lg:mt-4">
+            {about.description
+              .trim()
+              .split(/\n\s*\n/)
+              .map((paragraph) => (
+                <p key={paragraph}>{highlightFounder(paragraph)}</p>
+              ))}
+          </div>
 
           {pathname !== "/about" && (
             <div className="animate mt-6">
@@ -64,7 +66,7 @@ export default function AboutSection({ about, tone }) {
         {/* RIGHT SIDE - Floating Card */}
         <div className="relative">
           <div className="animate bg-white border border-gray-100 p-6 px-3 lg:p-10 rounded-3xl shadow-md">
-            <div className="grid grid-cols-2 gap-10">
+            <div className="grid grid-cols-2 gap-x-4 gap-y-6 lg:gap-10">
               {highlights.map((item) => (
                 <div key={item.title}>
                   <h3 className="text-2xl lg:text-3xl font-bold text-primary">

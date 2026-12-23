@@ -1,74 +1,60 @@
 "use client";
+
 import { motion } from "framer-motion";
-import { useInView } from "react-intersection-observer";
-import Section from "@layouts/components/Section";
-import SectionHeader from "./SectionHeader";
-import ButtonLink from "@layouts/components/ui/ButtonLink";
+import { FaBuilding, FaChartLine, FaLocationDot, FaStore } from "react-icons/fa6";
 import { IoIosCall } from "react-icons/io";
+import ButtonLink from "@layouts/components/ui/ButtonLink";
+import Section from "./Section";
+import SectionHeader from "./SectionHeader";
 
+// One icon per card, in the same order as clients.list in content/about.md
+const icons = [FaStore, FaChartLine, FaBuilding, FaLocationDot];
+
+const container = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.1 } },
+};
+
+// Cards only slide, they never start hidden, so the text always shows
+const card = {
+  hidden: { y: 30 },
+  visible: { y: 0, transition: { duration: 0.5, ease: "easeOut" } },
+};
+
+// Who we work with: four cards in a row on desktop, two by two on tablets, stacked on phones
 export default function ClientsSection({ clients, tone }) {
-  const { ref, inView } = useInView({
-    triggerOnce: true,
-    threshold: 0.2,
-  });
-
-  const container = {
-    hidden: {},
-    visible: {
-      transition: {
-        staggerChildren: 0.15,
-      },
-    },
-  };
-
-  const card = {
-    hidden: { y: 40 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.6, ease: "easeOut" },
-    },
-  };
-
   return (
     <Section tone={tone}>
-      <div
-        ref={ref}
-        className="grid md:grid-cols-2 gap-2 lg:gap-12 items-start text-center"
-      >
-        {/* LEFT SIDE */}
-        <div className="flex flex-col items-center md:items-start text-center md:text-left justify-center pb-3 md:pb-0">
-          <SectionHeader
-            title={clients.title}
-            description={clients.description}
-          />
-          <div className="w-full text-center">
-            <ButtonLink href={clients.href} title="Contact Us" icon={IoIosCall} />
-          </div>
-        </div>
+      <SectionHeader title={clients.title} description={clients.description} />
 
-        {/* RIGHT SIDE - Animated Cards */}
-        <motion.div
-          variants={container}
-          initial="hidden"
-          animate={inView ? "visible" : "hidden"}
-          className="grid gap-4"
-        >
-          {clients.list.map((item, index) => (
+      <motion.div
+        variants={container}
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true, margin: "-60px" }}
+        className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+      >
+        {clients.list.map((item, index) => {
+          const Icon = icons[index % icons.length];
+
+          return (
             <motion.div
-              key={index}
+              key={item.title}
               variants={card}
-              whileHover={{ y: -6 }}
-              className="bg-white border border-gray-100 p-2 px-3 lg:p-6 rounded-2xl shadow-md hover:shadow-xl transition-all duration-300"
+              className="group rounded-2xl border border-gray-200 bg-white p-6 transition-[border-color,box-shadow] duration-300 hover:border-primary/30 hover:shadow-lg"
             >
-              <div className="text-left">
-                <p className="relative pl-6 before:content-[''] before:absolute before:left-0 before:top-[0.55em] before:w-2.5 before:h-2.5 before:bg-secondary before:rounded-full text-gray-700 text-lg">
-                  {item}
-                </p>
-              </div>
+              <span className="mb-4 flex h-12 w-12 items-center justify-center rounded-xl bg-primary/10 text-primary transition-colors duration-300 group-hover:bg-primary group-hover:text-white">
+                <Icon aria-hidden="true" size={22} />
+              </span>
+              <h3 className="text-xl font-semibold text-primary">{item.title}</h3>
+              <p className="mt-2 text-base text-gray-600">{item.content}</p>
             </motion.div>
-          ))}
-        </motion.div>
+          );
+        })}
+      </motion.div>
+
+      <div className="mt-6 text-center">
+        <ButtonLink href={clients.href} title="Contact Us" icon={IoIosCall} />
       </div>
     </Section>
   );
