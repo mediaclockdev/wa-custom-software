@@ -85,13 +85,19 @@ export default function Hero({ banner, variant = "home" }) {
       </motion.h1>
 
       {/* Description */}
-      <motion.p
-        variants={itemVariants}
-        className="text-lg max-w-xl leading-relaxed"
-      >
-        {banner?.description ||
-          "High-performance web development, scalable solutions, and stunning UI/UX to help your brand stand out in the digital world."}
-      </motion.p>
+      {banner?.description && (
+        <motion.div
+          variants={itemVariants}
+          className="max-w-xl space-y-3 text-lg leading-relaxed"
+        >
+          {banner.description
+            .trim()
+            .split(/\n\s*\n/)
+            .map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
+        </motion.div>
+      )}
 
       {banner?.link && (
         <motion.div

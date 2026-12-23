@@ -6,9 +6,10 @@ import { FaArrowRight } from "react-icons/fa6";
 import Section from "./Section";
 import SectionHeader from "./SectionHeader";
 
-// One set of cards for every screen size: stacked on mobile, three equal columns
+// One set of cards for every screen size: stacked on mobile, two by two
 // from lg up. Cards grow to fit their text, so nothing is hidden until hover;
 // hovering on desktop only moves the highlight. The title link covers the whole card.
+// A service without a "link" shows as a plain card.
 const ServicePanel = ({ services, tone }) => {
   const [active, setActive] = useState(0);
 
@@ -19,7 +20,7 @@ const ServicePanel = ({ services, tone }) => {
         description={services.description}
       />
 
-      <div className="grid gap-4 lg:grid-cols-3">
+      <div className="grid gap-4 lg:grid-cols-2">
         {services.list.map((service, index) => {
           const isActive = active === index;
 
@@ -44,12 +45,16 @@ const ServicePanel = ({ services, tone }) => {
                     isActive ? "lg:text-white" : ""
                   }`}
                 >
-                  <Link
-                    href={service.link}
-                    className="outline-none after:absolute after:inset-0"
-                  >
-                    {service.title}
-                  </Link>
+                  {service.link ? (
+                    <Link
+                      href={service.link}
+                      className="outline-none after:absolute after:inset-0"
+                    >
+                      {service.title}
+                    </Link>
+                  ) : (
+                    service.title
+                  )}
                 </h3>
 
                 <p
@@ -74,15 +79,17 @@ const ServicePanel = ({ services, tone }) => {
                   ))}
                 </ul>
 
-                <span
-                  aria-hidden="true"
-                  className={`mt-auto flex items-center justify-center gap-2 pt-6 font-semibold text-primary transition-colors duration-500 ${
-                    isActive ? "lg:text-white" : ""
-                  }`}
-                >
-                  Learn more
-                  <FaArrowRight className="text-sm transition-transform duration-300 group-hover:translate-x-1" />
-                </span>
+                {service.link && (
+                  <span
+                    aria-hidden="true"
+                    className={`mt-auto flex items-center justify-center gap-2 pt-6 font-semibold text-primary transition-colors duration-500 ${
+                      isActive ? "lg:text-white" : ""
+                    }`}
+                  >
+                    Learn more
+                    <FaArrowRight className="text-sm transition-transform duration-300 group-hover:translate-x-1" />
+                  </span>
+                )}
               </div>
             </div>
           );

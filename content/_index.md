@@ -1,6 +1,6 @@
 ---
 # Last real content change (shown in sitemap.xml). Update when you edit this page.
-lastmod: 2026-12-21
+lastmod: 2026-12-23
 meta_title: "Custom Software & App Development Perth | WA Software"
 meta_description: "WA Software designs and builds custom software, websites and mobile apps for Perth and WA businesses. Talk to our local team and get a quote."
 banner:
@@ -20,7 +20,7 @@ banner:
 
 #trusted by (logo slider below the hero; "name" is the image alt text)
 trusted_by:
-  title: Trusted By
+  title: Businesses That Trust WA Software Development
   logos:
     - name: T logo
       image: /images/clients/t-logo.webp
@@ -53,8 +53,16 @@ services:
         - Web Application Development
         - Custom Business Software
 
-    - title: Automation & Integration
-      link: /custom-software-development # no page of its own yet
+    - title: Website Design & Development
+      link: /web-development
+      description: We design and build fast, mobile-friendly websites that are easy to use and help Perth businesses turn visitors into enquiries.
+      items:
+        - Business Websites
+        - Web Design
+        - eCommerce Websites
+
+    - title: Business Automation & Integration
+      # no link: it has no page of its own yet. Add "link:" here once it does
       description: We help businesses streamline operations by automating repetitive tasks and connecting systems, improving efficiency and simplifying everyday workflows.
       items:
         - Software & System Integration

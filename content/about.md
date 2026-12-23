@@ -1,20 +1,24 @@
 ---
 # Last real content change (shown in sitemap.xml). Update when you edit this page.
-lastmod: 2026-12-21
+lastmod: 2026-12-23
 title: About WA Software Development
 layout: about
 seo_title: About WA Software | Perth Software & App Developers
 description: Meet WA Software, a Yokine-based team delivering custom software, mobile app and website development for Perth businesses. We build digital solutions tailored to your business needs.
 
 banner:
-  title: "About <br /> Us"
+  title: "Building Practical Technology Solutions <br /> for Businesses"
   image: /images/about/about.jpeg
   image_alt: WA Software Development office lounge with two blue armchairs beneath the company logo
   content: WA Software Development offers professional digital and software services that help businesses
   link:
     label: Contact Us
     href: "tel:+61480080232"
-  description: WA Software Development offers digital and software services that help businesses increase the online visibility of their business, automate manual tasks and use effective technology solutions. We collaborate with companies across Perth as well as Western Australia, delivering practical and flexible digital solutions.
+  # A blank line starts a new paragraph
+  description: |
+    WA Software Development is a Perth-based software development company helping businesses across Western Australia turn ideas and operational challenges into practical digital solutions.
+
+    We specialise in custom software, mobile app and web development, and business automation, delivering technology tailored to your business requirements.
 
 intro:
   title: iOS App Developers in Perth, Australia
