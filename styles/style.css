@@ -12,6 +12,7 @@
 
 @import "swiper/swiper.min.css" layer(swiper);
 @import "swiper/modules/pagination/pagination.min.css" layer(swiper);
+@import "swiper/modules/a11y/a11y.min.css" layer(swiper);
 @import "./swiper.css";
 
 .perspective {

@@ -1,5 +1,6 @@
 import GSAPWrapper from "@layouts/components/GSAPWrapper";
 import ServicePanel from "@layouts/components/ServicePanel";
+import CaseStudies from "@layouts/partials/CaseStudies";
 import DiscoverySession from "@layouts/partials/DiscoverySession";
 import EnquiryForm from "@layouts/partials/EnquiryForm";
 import Expertise from "@layouts/partials/Expertise";
@@ -27,7 +28,7 @@ export async function generateMetadata() {
 const Home = async () => {
   const homepage = await getListPage("content/_index.md");
   const { frontmatter } = homepage;
-  const { banner, trusted_by, services, features, process, expertise, faq, discovery, platforms, enquiry } =
+  const { banner, trusted_by, case_studies, services, features, process, expertise, faq, discovery, platforms, enquiry } =
     frontmatter;
 
   return (
@@ -44,9 +45,10 @@ const Home = async () => {
       />
       <Hero banner={banner} />
       <TrustedBy tone="white" trustedBy={trusted_by} />
-      <Features tone="light" features={features} />
-      <ServicePanel tone="light" services={services} />
-      <PageProcess tone="white" process={process} />
+      <CaseStudies tone="light" caseStudies={case_studies} />
+      <Features tone="white" features={features} />
+      <ServicePanel tone="white" services={services} />
+      <PageProcess tone="light" process={process} />
       <DiscoverySession discovery={discovery} />
       <Expertise tone="white" expertise={expertise} />
       <Platforms tone="light" platforms={platforms} />

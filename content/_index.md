@@ -1,6 +1,6 @@
 ---
 # Last real content change (shown in sitemap.xml). Update when you edit this page.
-lastmod: 2026-12-23
+lastmod: 2026-12-24
 meta_title: "Custom Software & App Development Perth | WA Software"
 meta_description: "WA Software designs and builds custom software, websites and mobile apps for Perth and WA businesses. Talk to our local team and get a quote."
 banner:
@@ -33,12 +33,40 @@ trusted_by:
     - name: CharterCARE Health Services
       image: /images/clients/chartercare.webp
 
-#services
+#case studies (cards below the logo slider). Add "link: /page" to a project once it has a
+#page: the card then becomes clickable and shows its link_label
+case_studies:
+  title: Automated Solutions <br /> We've Built & Delivered
+  list:
+    - title: NextNite Mobile App & CMS
+      category: Nightlife & Entertainment • MVP App
+      description: Venue discovery, live deals, and nightlife activity in one connected platform.
+      image: /images/case-studies/nextnite.webp
+      image_alt: NextNite venue management dashboard on a desktop screen and the NextNite app on a phone
+      link_label: Explore NextNite project
+
+    - title: My Home Kitchen App
+      category: Food & Beverage • Vendor Platform
+      description: Connecting home-based food vendors with consumers to browse, order, and pay.
+      image: /images/case-studies/my-home-kitchen.webp
+      image_alt: My Home Kitchen vendor dashboard on a tablet and the food ordering app on a phone
+      link_label: Explore food marketplace
+
+    - title: Imagination to Reality App
+      category: AI & Asset Management • Mobile App
+      description: Visual asset and part identification using AI image recognition and supplier sourcing.
+      image: /images/case-studies/imagination-to-reality.webp
+      image_alt: Imagination to Reality dashboard on a laptop and the part recognition app on a phone
+      link_label: Explore asset recognition
+
+#services (slider)
 services:
   title: Our Digital Services in Perth
   list:
     - title: Mobile App Development
       link: /mobile-app-development
+      image: /images/about/mobile.jpg
+      image_alt: Person using a mobile app on a phone at a desk with a laptop
       description: We design and develop reliable, easy-to-use mobile apps that meet real business needs, perform well and scale as your business grows.
       items:
         - Android App Development
@@ -47,6 +75,8 @@ services:
 
     - title: Custom Software Development
       link: /custom-software-development
+      image: /images/service/custom-development/hero.jpg
+      image_alt: Developer looking at code on a large monitor
       description: We build tailored software solutions that simplify business operations, improve efficiency and support your business growth.
       items:
         - Business Process Automation
@@ -55,6 +85,8 @@ services:
 
     - title: Website Design & Development
       link: /web-development
+      image: /images/service/web-development/responsive.png
+      image_alt: One website shown on a desktop, tablet and phone
       description: We design and build fast, mobile-friendly websites that are easy to use and help Perth businesses turn visitors into enquiries.
       items:
         - Business Websites
@@ -63,6 +95,8 @@ services:
 
     - title: Business Automation & Integration
       # no link: it has no page of its own yet. Add "link:" here once it does
+      image: /images/service/custom-development/ai.jpg
+      image_alt: Human hand and robot hand touching fingertips over a digital background
       description: We help businesses streamline operations by automating repetitive tasks and connecting systems, improving efficiency and simplifying everyday workflows.
       items:
         - Software & System Integration

@@ -52,11 +52,11 @@ export default function Hero({ banner, variant = "home" }) {
         className="inline-flex max-w-full items-center gap-2 px-3 py-2 md:px-4 rounded-full bg-white border border-gray-200 shadow-sm"
       >
         <span
-          className={`w-2.5 h-2.5 rounded-full animate-[pulse_2s_cubic-bezier(0.4,0,0.6,1)_infinite] ${
+          className={`w-2.5 h-2.5 shrink-0 rounded-full animate-[pulse_2s_cubic-bezier(0.4,0,0.6,1)_infinite] ${
             isHome ? "bg-green-500" : "bg-primary"
           }`}
         />
-        <span className="whitespace-nowrap text-xs font-semibold tracking-wide text-gray-700 md:text-sm">
+        <span className="text-xs min-[375px]:whitespace-nowrap font-semibold tracking-wide text-gray-700 md:text-sm">
           {isHome ? "Software Development for WA Businesses" : "Our Company"}
         </span>
       </motion.div>
